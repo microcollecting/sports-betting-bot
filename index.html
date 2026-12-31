@@ -4,7 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Top 5 Bets of the Day — NBA &amp; NHL Player Props</title>
-  <link rel="stylesheet" href="css/styles.css?v=20261231-mybets">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Ctext y=%2752%27 font-size=%2756%27%3E⭐%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/styles.css?v=20261231-ui-cleanup">
+  <script defer src="js/live_pricing.js?v=20261231-ui-cleanup"></script>
+  <script defer src="js/my_bets.js?v=20261231-ui-cleanup"></script>
+  <script defer src="js/app.js?v=20261231-ui-cleanup"></script>
 </head>
 <body>
   <header class="topnav">
@@ -20,13 +24,13 @@
   <main class="wrap">
     <!-- Bankroll & Sportsbooks Control Bar -->
     <section class="booksbar" aria-label="Bankroll and Sportsbooks">
-      <div class="topbar" style="align-items:center">
-        <div style="flex:1;min-width:260px">
+      <div class="topbar">
+        <div class="books-controls">
           <div class="bk-title">
-            <span>Sportsbooks (default: bet365 only · toggle any book to compare lines)</span>
+            <span class="bk-label">Sportsbooks <span class="muted">· Default: bet365 only · Toggle any book to compare lines</span></span>
             <button type="button" id="globalBooksPrimaryBtn" class="active-mode">bet365 only</button>
             <button type="button" id="globalBooksAllBtn">Compare all books</button>
-            <span id="globalBooksSource" style="font-weight:600;color:var(--text)"></span>
+            <span id="globalBooksSource"></span>
           </div>
           <div class="bk-list" id="globalBooksList"></div>
         </div>
@@ -51,9 +55,5 @@
     </div>
   </main>
 
-  <script src="js/xlsx_export.js"></script>
-  <script src="js/live_pricing.js?v=20261231-mybets"></script>
-  <script src="js/my_bets.js?v=20261231-mybets"></script>
-  <script src="js/app.js?v=20261231-mybets"></script>
 </body>
 </html>

@@ -90,19 +90,6 @@
       return new Date().toISOString().slice(0, 10);
     }
   }
-  function fmtUpdatedEt(isoUtc) {
-    if (!isoUtc) return '';
-    try {
-      const dt = new Date(isoUtc);
-      return dt.toLocaleString('en-US', {
-        timeZone: 'America/New_York',
-        month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
-        timeZoneName: 'short'
-      });
-    } catch (_) {
-      return isoUtc;
-    }
-  }
   function priceTime(o) {
     return (o && o.price_as_of_utc) || (propsData && propsData.generatedAtUtc) || '';
   }
@@ -214,7 +201,6 @@
 
   // --- Placed bets (sbb_props_placed) ---
   function getPlacedMap() { return lsGet(LS_PLACED, {}) || {}; }
-  function isBetPlaced(betKey) { return !!getPlacedMap()[betKey]; }
   function setBetPlaced(betKey, val) {
     const m = getPlacedMap();
     if (val) m[betKey] = true;
@@ -278,8 +264,34 @@
     return picked;
   }
 
+  let xlsxPromise = null;
+  function ensureXlsx() {
+    if (global.SBBXlsx) return Promise.resolve(true);
+    if (!xlsxPromise) {
+      xlsxPromise = new Promise(function (resolve) {
+        const script = document.createElement('script');
+        script.src = 'js/xlsx_export.js?v=20261231-ui-cleanup';
+        script.async = true;
+        script.onload = function () {
+          if (global.SBBXlsx) resolve(true);
+          else fail();
+        };
+        function fail() {
+          script.remove();
+          xlsxPromise = null;
+          global.alert('Could not load the Excel exporter. Please try again.');
+          resolve(false);
+        }
+        script.onerror = fail;
+        document.head.appendChild(script);
+      });
+    }
+    return xlsxPromise;
+  }
+
   // --- Excel (.xlsx) Exports via SBBXlsx ---
-  function exportTop5Xlsx(picks) {
+  async function exportTop5Xlsx(picks) {
+    if (!(await ensureXlsx())) return;
     if (!global.SBBXlsx || !global.SBBXlsx.downloadXlsx) return;
     const uVal = unitDollars();
     const dt = (propsData && propsData.dateEt) || todayEtIso();
@@ -393,7 +405,8 @@
     return { cols, rows };
   }
 
-  function exportTrackXlsx(tr) {
+  async function exportTrackXlsx(tr) {
+    if (!(await ensureXlsx())) return;
     if (!global.SBBXlsx || !global.SBBXlsx.downloadXlsx) return;
     const uVal = unitDollars();
     const o = tr.overall || { bets: 0, w: 0, l: 0, p: 0, risked: 0, net: 0, roi: null };
@@ -456,6 +469,11 @@
     ]);
   }
 
+  function signClass(n) {
+    if (n == null || n === '' || !Number.isFinite(Number(n))) return '';
+    return Number(n) > 0 ? 'pos' : (Number(n) < 0 ? 'neg' : '');
+  }
+
   // --- Render Helpers ---
   function getVisibleTrack() {
     if (isTrackCleared() || !clvData) {
@@ -487,8 +505,8 @@
       '</tr>';
     }).join('');
     return '<div class="tr-box"><h3>' + esc(title) + '</h3>' +
-      '<table class="cmp-table"><thead><tr><th>Group</th><th>W-L</th><th>Risk</th><th>Net</th><th>Profit</th><th>ROI</th></tr></thead>' +
-      '<tbody>' + rowsHtml + '</tbody></table></div>';
+      '<div class="table-scroll"><table class="cmp-table breakdown-table"><thead><tr><th>Group</th><th>W-L</th><th>Risk</th><th>Net</th><th>Profit</th><th>ROI</th></tr></thead>' +
+      '<tbody>' + rowsHtml + '</tbody></table></div></div>';
   }
 
   function renderPickCard(p, uVal) {
@@ -512,7 +530,7 @@
     const bestBook = bookRows.length ? bookRows[0].book : '';
     const cmpHtml = bookRows.length
       ? '<details class="cmp-details"><summary>Compare Books (' + bookRows.length + ' posted · Active: ' + esc(o.book) + ')</summary>' +
-          '<table class="cmp-table"><thead><tr><th>Book</th><th>Pick</th><th>Odds</th><th>BE%</th><th>Win Prob</th><th>Edge</th><th>EV%</th><th>Gate</th></tr></thead><tbody>' +
+          '<div class="table-scroll"><table class="cmp-table comparison-table"><thead><tr><th>Book</th><th>Pick</th><th>Odds</th><th>BE%</th><th>Win Prob</th><th>Edge</th><th>EV%</th><th>Gate</th></tr></thead><tbody>' +
           bookRows.map((b) => {
             const cls = [isPrimaryBook(b.book) ? 'primary-row' : '', b.book === bestBook ? 'best-row' : ''].filter(Boolean).join(' ');
             return '<tr class="' + cls + '">' +
@@ -521,12 +539,12 @@
               '<td>' + fmtOdds(b.odds) + '</td>' +
               '<td>' + fmtPct(b.breakeven) + '</td>' +
               '<td>' + fmtPct(b.model_prob) + '</td>' +
-              '<td class="' + (b.edge_prob > 0 ? 'pos' : 'neg') + '">' + fmtSignedPct(b.edge_prob) + '</td>' +
-              '<td class="' + (b.ev_pct > 0 ? 'pos' : 'neg') + '">' + fmtSignedPct(b.ev_pct) + '</td>' +
+              '<td class="' + signClass(b.edge_prob) + '">' + fmtSignedPct(b.edge_prob) + '</td>' +
+              '<td class="' + signClass(b.ev_pct) + '">' + fmtSignedPct(b.ev_pct) + '</td>' +
               '<td>' + (b.qualifies ? '<span class="pos">PASS</span>' : '<span class="muted">NO</span>') + '</td>' +
             '</tr>';
           }).join('') +
-          '</tbody></table></details>'
+          '</tbody></table></div></details>'
       : '';
 
     return '<div class="card ' + (hasCat ? 't-max' : 't-strong') + (placed ? ' placed' : '') + '">' +
@@ -617,7 +635,70 @@
     return (title ? title.textContent : '') + '|' + (sum ? sum.textContent.split(' (')[0] : '');
   }
 
+  const NUMERIC_HEADERS = new Set([
+    'W-L', 'Risk', 'Net', 'Profit', 'ROI', 'Open', 'Close', 'CLV', 'Actual',
+    'Odds', 'BE%', 'Win Prob', 'Edge', 'EV%', 'Logged Odds', 'My Line / Odds',
+    'Stake', 'P/L'
+  ]);
+
+  function updateTableHints() {
+    document.querySelectorAll('#mainView .table-scroll').forEach(function (wrap) {
+      const hint = wrap.previousElementSibling;
+      if (hint && hint.classList.contains('scroll-hint')) {
+        const scrollable = wrap.scrollWidth > wrap.clientWidth + 1;
+        hint.classList.toggle('is-scrollable', scrollable);
+        if (scrollable) wrap.tabIndex = 0;
+        else wrap.removeAttribute('tabindex');
+      }
+    });
+  }
+
   function renderAll() {
+    const main = document.getElementById('mainView');
+    const previous = main ? Array.from(main.querySelectorAll('.table-scroll')).map(function (w) {
+      return w.scrollLeft;
+    }) : [];
+    renderView();
+    if (!main) return;
+    main.querySelectorAll('table.cmp-table').forEach(function (table) {
+      const headers = Array.from(table.querySelectorAll('thead th'));
+      headers.forEach(function (th, i) {
+        const name = th.textContent.trim();
+        const cls = NUMERIC_HEADERS.has(name) ? 'num' : ((name === 'Result' || name === 'Gate') ? 'center' : '');
+        if (!cls) return;
+        table.querySelectorAll('tr').forEach(function (row) {
+          const cell = row.cells[i];
+          if (cell && cell.colSpan === 1) cell.classList.add(cls);
+        });
+      });
+    });
+    main.querySelectorAll('.table-scroll').forEach(function (wrap, i) {
+      const hint = document.createElement('div');
+      hint.className = 'scroll-hint';
+      hint.textContent = 'Swipe or scroll horizontally to see all columns.';
+      wrap.parentNode.insertBefore(hint, wrap);
+      wrap.setAttribute('role', 'region');
+      const section = wrap.closest('.tr-box, details, .panel');
+      const heading = section && (section.matches('details') ? section.querySelector('summary') : section.querySelector('h3, h2'));
+      wrap.setAttribute('aria-label', heading ? heading.textContent.trim() : 'Table');
+      if (previous[i]) wrap.scrollLeft = previous[i];
+    });
+    updateTableHints();
+  }
+
+  let tableResizeFrame = 0;
+  global.addEventListener('resize', function () {
+    if (tableResizeFrame) return;
+    tableResizeFrame = global.requestAnimationFrame(function () {
+      tableResizeFrame = 0;
+      updateTableHints();
+    });
+  });
+  document.addEventListener('toggle', function (e) {
+    if (e.target && e.target.matches && e.target.matches('details')) updateTableHints();
+  }, true);
+
+  function renderView() {
     updateGlobalControls();
     const main = document.getElementById('mainView');
     if (!main) return;
@@ -682,8 +763,8 @@
     const clvCls = (clv.avgClvProbPp || 0) > 0 ? 'pos' : ((clv.avgClvProbPp || 0) < 0 ? 'neg' : '');
 
     const recentLogHtml = (tr.bets && tr.bets.length)
-      ? '<div class="tr-box" style="margin-top:14px"><h3>Recent Logged Prop Bets &amp; CLV (' + tr.bets.length + ')</h3>' +
-          '<div class="table-scroll"><table class="cmp-table"><thead><tr>' +
+      ? '<div class="tr-box log-box"><h3>Recent Logged Prop Bets &amp; CLV (' + tr.bets.length + ')</h3>' +
+          '<div class="table-scroll"><table class="cmp-table recent-table"><thead><tr>' +
             '<th>Date</th><th>Sport</th><th>Player</th><th>Pick</th><th>Book</th>' +
             '<th>Open</th><th>Close</th><th>CLV</th><th>Actual</th><th>Result</th><th>Net</th>' +
           '</tr></thead><tbody>' +
@@ -710,7 +791,7 @@
     const pulled = (tr.pulledBets || []);
     const pulledHtml = pulled.length
       ? '<details class="cmp-details" style="margin-top:14px"><summary>Pulled/moved picks (' + (tr.pulled || pulled.length) + ') · still counted in the track record</summary>' +
-          '<div class="table-scroll"><table class="cmp-table"><thead><tr><th>Date</th><th>Player</th><th>Pick</th><th>Book</th><th>Logged Odds</th><th>Result</th><th>Reason</th></tr></thead><tbody>' +
+          '<div class="table-scroll"><table class="cmp-table pulled-table"><thead><tr><th>Date</th><th>Player</th><th>Pick</th><th>Book</th><th>Logged Odds</th><th>Result</th><th>Reason</th></tr></thead><tbody>' +
           pulled.slice(0, 50).map((b) => '<tr><td>' + esc(b.date) + '</td><td>' + esc(b.player) + '</td><td>' +
             esc(b.side + ' ' + b.line + ' ' + b.market) + '</td><td>' + esc(b.book) + '</td><td>' + esc(fmtOdds(b.open_odds)) +
             '</td><td>pulled/moved</td><td>' + esc(b.pulled_reason || '') + '</td></tr>').join('') +
@@ -747,7 +828,7 @@
           '<div class="stat"><div class="lbl">Qualifying Bets</div><div class="val">' + picks.length + ' / 5</div><div class="sub">' + placedCount + ' marked placed</div></div>' +
           '<div class="stat"><div class="lbl">Catalyst-Backed</div><div class="val">' + catCount + '</div><div class="sub">Injury / starter / PP1</div></div>' +
           '<div class="stat"><div class="lbl">Total Risk</div><div class="val">' + picks.reduce((s, p) => s + offerStakePct(p.offer), 0).toFixed(1) + '% BR</div><div class="sub">' + (hasBankroll() ? money(picks.reduce((s, p) => s + offerStakePct(p.offer) * uVal, 0)) : picks.reduce((s, p) => s + offerStakePct(p.offer), 0).toFixed(1)) + (hasBankroll() ? ' total stake' : 'u total · set bankroll for $') + '</div></div>' +
-          '<div class="stat"><div class="lbl">Avg Edge / EV</div><div class="val pos">' + (picks.length ? fmtSignedPct(avgEdge) : '—') + '</div><div class="sub">' + (picks.length ? (fmtSignedPct(avgEv) + ' avg EV') : 'No plays') + '</div></div>' +
+          '<div class="stat"><div class="lbl">Avg Edge / EV</div><div class="val ' + (picks.length ? signClass(avgEdge) : '') + '">' + (picks.length ? fmtSignedPct(avgEdge) : '—') + '</div><div class="sub">' + (picks.length ? (fmtSignedPct(avgEv) + ' avg EV') : 'No plays') + '</div></div>' +
           '<div class="stat"><div class="lbl">Historical CLV</div><div class="val ' + clvCls + '">' + (clv.avgClvProbPp == null ? '—' : (fmtSigned2(clv.avgClvProbPp) + ' pp')) + '</div><div class="sub">' + (clv.captured ? (clv.beatClosePct + '% beat close (' + clv.captured + ')') : 'Awaiting first close') + '</div></div>' +
         '</div>' +
         noticesHtml +
@@ -1131,15 +1212,23 @@
     return ' <span class="muted">(' + signedMoney(units * ud) + ')</span>';
   }
 
-  async function loadMyBetsData() {
-    const [res, hist] = await Promise.all([
-      getJson('data/results.json', true).catch(() => null),
-      getJson('data/picks_history.json', true).catch(() => null)
-    ]);
-    if (res) resultsData = res.results || {};
-    if (hist) picksHistory = hist;
+  let myBetsDataPromise = null;
+  function loadMyBetsData() {
+    if (myBetsDataPromise) return myBetsDataPromise;
+    myBetsDataPromise = (async function () {
+      try {
+        const [res, hist] = await Promise.all([
+          getJson('data/results.json', true).catch(() => null),
+          getJson('data/picks_history.json', true).catch(() => null)
+        ]);
+        if (res) resultsData = res.results || {};
+        if (hist) picksHistory = hist;
+      } finally {
+        myBetsDataPromise = null;
+      }
+    })();
+    return myBetsDataPromise;
   }
-
   function historyPickFor(b) {
     if (!picksHistory || !picksHistory.days || !picksHistory.days[b.date]) return null;
     const n = b.norm_player || MB.normName(b.player);
@@ -1275,7 +1364,7 @@
         '<td>' + (b.actual == null ? '—' : esc(b.actual)) + '</td>' +
         '<td class="' + cls + '"><strong>' + esc(resultLabel(b.g.result)) + '</strong></td>' +
         '<td class="' + cls + '">' + (b.g.units == null ? '—' : fmtUnits(b.g.units) + (b.unit_dollars ? ' <span class="muted">' + signedMoney(b.g.units * b.unit_dollars) + '</span>' : moneyPL(b.g.units))) + '</td>' +
-        '<td>' + (b.clv == null ? '—' : fmtSigned2(b.clv) + ' pp') + '</td>' +
+        '<td class="' + signClass(b.clv) + '">' + (b.clv == null ? '—' : fmtSigned2(b.clv) + ' pp') + '</td>' +
         '<td class="mb-actions"><button type="button" data-mb-edit-btn="' + esc(b.id) + '">Edit</button> <button type="button" data-mb-unmark="' + esc(b.id) + '">Unmark</button></td>' +
       '</tr>' + (editing ? '<tr><td colspan="12">' + editHtml + '</td></tr>' : '');
     }).join('');
@@ -1285,7 +1374,6 @@
         '<p class="meta-line">Your personal record of bets you marked Placed, across all days. Graded at the line and odds you entered. Stored only in this browser; use export/import to move between devices.</p></div>' +
         '<div class="actions" style="margin-top:0">' +
           '<button type="button" class="primary" id="mbExportXlsx"' + (!bets.length ? ' disabled' : '') + '>Export my bets (.xlsx)</button>' +
-          '<button type="button" id="mbExportJson"' + (!bets.length ? ' disabled' : '') + '>Export my bets (JSON)</button>' +
           '<label class="mb-import">Import my bets<input type="file" id="mbImport" accept=".xlsx,.json,application/json"></label>' +
           '<button type="button" class="danger" id="mbClear">Clear My Bets</button>' +
         '</div></div>' +
@@ -1293,12 +1381,12 @@
       '<div class="summary">' +
         '<div class="stat"><div class="lbl">Record (W-L-P)</div><div class="val">' + s.w + '-' + s.l + '-' + s.p + (s.v ? '-' + s.v + ' void' : '') + '</div><div class="sub">' + s.pending + ' pending · ' + bets.length + ' bets</div></div>' +
         '<div class="stat"><div class="lbl">Units</div><div class="val ' + (s.units > 0 ? 'pos' : s.units < 0 ? 'neg' : '') + '">' + fmtUnits(s.units) + '</div><div class="sub">' + s.risked.toFixed(1) + 'u risked</div></div>' +
-        '<div class="stat"><div class="lbl">$ P/L</div><div class="val">' + plDollars + '</div><div class="sub">' + (ud == null ? 'no bankroll set' : 'at ' + money(ud) + ' / unit') + '</div></div>' +
-        '<div class="stat"><div class="lbl">ROI</div><div class="val">' + (s.roi == null ? '—' : fmtSignedPct(s.roi)) + '</div><div class="sub">profit / risked</div></div>' +
-        '<div class="stat"><div class="lbl">Avg CLV</div><div class="val">' + (s.avgClv == null ? '—' : fmtSigned2(s.avgClv) + ' pp') + '</div><div class="sub">' + s.clv.length + ' with closing line</div></div>' +
+        '<div class="stat"><div class="lbl">$ P/L</div><div class="val ' + (ud == null ? '' : signClass(s.units)) + '">' + plDollars + '</div><div class="sub">' + (ud == null ? 'no bankroll set' : 'at ' + money(ud) + ' / unit') + '</div></div>' +
+        '<div class="stat"><div class="lbl">ROI</div><div class="val ' + signClass(s.roi) + '">' + (s.roi == null ? '—' : fmtSignedPct(s.roi)) + '</div><div class="sub">profit / risked</div></div>' +
+        '<div class="stat"><div class="lbl">Avg CLV</div><div class="val ' + signClass(s.avgClv) + '">' + (s.avgClv == null ? '—' : fmtSigned2(s.avgClv) + ' pp') + '</div><div class="sub">' + s.clv.length + ' with closing line</div></div>' +
       '</div>' +
       (bets.length
-        ? '<div class="mb-cards">' + mobileRows.join('') + '</div><div class="table-scroll mb-desktop"><table class="cmp-table"><thead><tr><th>Date</th><th>Player</th><th>Market</th><th>Side</th><th>My Line / Odds</th><th>Book</th><th>Stake</th><th>Actual</th><th>Result</th><th>P/L</th><th>CLV</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>'
+        ? '<div class="mb-cards">' + mobileRows.join('') + '</div><div class="table-scroll mb-desktop"><table class="cmp-table mybets-table"><thead><tr><th>Date</th><th>Player</th><th>Market</th><th>Side</th><th>My Line / Odds</th><th>Book</th><th>Stake</th><th>Actual</th><th>Result</th><th>P/L</th><th>CLV</th><th></th></tr></thead><tbody>' + rows + '</tbody></table></div>'
         : '<div class="tr-empty">No bets marked Placed yet. Tick <strong>Placed</strong> on a Top 5 pick or an earlier pick to add it here.</div>') +
     '</section>';
   }
@@ -1322,7 +1410,8 @@
     ['P/L (units)', 11, 'signed2'], ['P/L ($)', 11, 'susd'], ['CLV (pp)', 9, 'signed2'], ['Source', 9, 'text'], ['Placed At', 22, 'text']
   ];
 
-  function exportMyBetsXlsx() {
+  async function exportMyBetsXlsx() {
+    if (!(await ensureXlsx())) return;
     if (!global.SBBXlsx) return;
     const bets = gradedBets();
     const s = myBetsSummary(bets);
@@ -1336,19 +1425,9 @@
       { name: 'My Bets', columns: MYBETS_COLS, rows: myBetsSheetRows(bets) }
     ]);
   }
-  function exportMyBetsJson() {
-    const blob = new Blob([JSON.stringify({ type: 'sbb_props_my_bets', exportedAt: new Date().toISOString(), bets: MB.load() }, null, 2)], { type: 'application/json' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url; a.download = 'My_Bets_' + todayEtIso() + '.json';
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 30000);
-  }
-
   function bindMyBets(root) {
     const on = (id, ev, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
     on('mbExportXlsx', 'click', exportMyBetsXlsx);
-    on('mbExportJson', 'click', exportMyBetsJson);
     on('mbClear', 'click', () => {
       if (global.confirm('Permanently clear all of My Bets on this browser? This cannot be undone and there is no restore option.')) {
         MB.clearAll();
@@ -1460,8 +1539,8 @@
       '<div class="summary">' +
         '<div class="stat"><div class="lbl">Picks</div><div class="val">' + picks.length + '</div></div>' +
         '<div class="stat"><div class="lbl">Record (W-L-P)</div><div class="val">' + (s.w || 0) + '-' + (s.l || 0) + '-' + (s.p || 0) + '</div><div class="sub">' + (s.pending || 0) + ' pending</div></div>' +
-        '<div class="stat"><div class="lbl">Units</div><div class="val">' + fmtUnits(s.net_units || 0) + '</div></div>' +
-        '<div class="stat"><div class="lbl">ROI</div><div class="val">' + (s.roi == null ? '—' : fmtSignedPct(s.roi)) + '</div></div>' +
+        '<div class="stat"><div class="lbl">Units</div><div class="val ' + signClass(s.net_units) + '">' + fmtUnits(s.net_units || 0) + '</div></div>' +
+        '<div class="stat"><div class="lbl">ROI</div><div class="val ' + signClass(s.roi) + '">' + (s.roi == null ? '—' : fmtSignedPct(s.roi)) + '</div></div>' +
       '</div>' +
       '<div class="cards past-cards">' + cards + '</div>' +
     '</section>' + renderMyBets();
@@ -1481,13 +1560,21 @@
     if (primBtn) primBtn.addEventListener('click', () => { setPrimaryOnlyBooks(allBooks); renderAll(); });
     if (allBtn) allBtn.addEventListener('click', () => { setAllBooksEnabled(allBooks); renderAll(); });
 
-    await Promise.all([loadData(), loadMyBetsData()]);
-    renderAll();
-    const refreshBtn = document.getElementById('refreshPricesBtn');
-    async function reloadPublishedData() {
-      await Promise.all([loadData(), loadMyBetsData()]);
-      renderAll();
+    let refreshPromise = null;
+    function reloadPublishedData() {
+      if (refreshPromise) return refreshPromise;
+      refreshPromise = (async function () {
+        try {
+          await Promise.all([loadData(), loadMyBetsData()]);
+          renderAll();
+        } finally {
+          refreshPromise = null;
+        }
+      })();
+      return refreshPromise;
     }
+    await reloadPublishedData();
+    const refreshBtn = document.getElementById('refreshPricesBtn');
     if (refreshBtn) refreshBtn.addEventListener('click', reloadPublishedData);
     global.setInterval(() => {
       if (!document.hidden) reloadPublishedData();
