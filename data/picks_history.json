@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2026-12-31T11:49:24.864652+00:00",
+ "generatedAtUtc": "2026-12-31T13:37:54.371432+00:00",
  "dates": [
   "2026-12-30",
   "2026-12-31"
@@ -46,9 +46,9 @@
      "actual": "34",
      "result": "L",
      "net_units": "-1.000",
-     "close_line": "",
-     "close_odds": "",
-     "clv_prob_pp": null
+     "close_line": "27.5",
+     "close_odds": "-112",
+     "clv_prob_pp": -6.39
     },
     {
      "bet_id": "2026-12-30|nba|marcus smart|REB|UNDER",
@@ -83,9 +83,9 @@
      "actual": "3",
      "result": "L",
      "net_units": "-1.500",
-     "close_line": "",
-     "close_odds": "",
-     "clv_prob_pp": null
+     "close_line": "2.5",
+     "close_odds": "135",
+     "clv_prob_pp": 0.0
     },
     {
      "bet_id": "2026-12-30|nba|collin gillespie|PTS|OVER",
@@ -121,9 +121,9 @@
      "actual": "19",
      "result": "W",
      "net_units": "1.500",
-     "close_line": "",
-     "close_odds": "",
-     "clv_prob_pp": null
+     "close_line": "10.5",
+     "close_odds": "-110",
+     "clv_prob_pp": 2.38
     },
     {
      "bet_id": "2026-12-30|nba|reed sheppard|AST|UNDER",
@@ -160,9 +160,9 @@
      "actual": "5",
      "result": "L",
      "net_units": "-1.500",
-     "close_line": "",
-     "close_odds": "",
-     "clv_prob_pp": null
+     "close_line": "2.5",
+     "close_odds": "105",
+     "clv_prob_pp": 0.0
     },
     {
      "bet_id": "2026-12-30|nba|devin booker|PTS|UNDER",
@@ -198,9 +198,9 @@
      "actual": "36",
      "result": "L",
      "net_units": "-1.000",
-     "close_line": "",
-     "close_odds": "",
-     "clv_prob_pp": null
+     "close_line": "29.5",
+     "close_odds": "-105",
+     "clv_prob_pp": 1.73
     },
     {
      "bet_id": "2026-12-30|nba|brice sensabaugh|PTS|OVER",
@@ -235,9 +235,9 @@
      "actual": "14",
      "result": "W",
      "net_units": "1.200",
-     "close_line": "",
-     "close_odds": "",
-     "clv_prob_pp": null
+     "close_line": "6.5",
+     "close_odds": "-125",
+     "clv_prob_pp": 0.0
     },
     {
      "bet_id": "2026-12-30|nba|allen graves|REB|OVER",
@@ -272,9 +272,9 @@
      "actual": "2",
      "result": "L",
      "net_units": "-1.500",
-     "close_line": "",
-     "close_odds": "",
-     "clv_prob_pp": null
+     "close_line": "4.5",
+     "close_odds": "-112",
+     "clv_prob_pp": 0.0
     },
     {
      "bet_id": "2026-12-30|nba|collin gillespie|REB|OVER",
@@ -309,9 +309,9 @@
      "actual": "2",
      "result": "L",
      "net_units": "-1.500",
-     "close_line": "",
-     "close_odds": "",
-     "clv_prob_pp": null
+     "close_line": "2.5",
+     "close_odds": "-145",
+     "clv_prob_pp": 12.63
     }
    ],
    "summary": {
@@ -424,8 +424,10 @@
      "lines_seen": [
       "6.5"
      ],
-     "pulled_status": "",
-     "pulled_reasons": [],
+     "pulled_status": "pulled/moved",
+     "pulled_reasons": [
+      "bet365 line pulled from feed"
+     ],
      "actual": "",
      "result": "",
      "net_units": "",
@@ -459,8 +461,10 @@
      "lines_seen": [
       "12.5"
      ],
-     "pulled_status": "",
-     "pulled_reasons": [],
+     "pulled_status": "pulled/moved",
+     "pulled_reasons": [
+      "bet365 line pulled from feed"
+     ],
      "actual": "",
      "result": "",
      "net_units": "",
@@ -483,9 +487,9 @@
      "book": "bet365",
      "line": 9.5,
      "open_odds": -120,
-     "units": 1.5,
-     "model_prob": "60.65",
-     "edge_prob": "6.10",
+     "units": 1.0,
+     "model_prob": "61.31",
+     "edge_prob": "5.75",
      "catalyst": "0",
      "catalyst_text": "",
      "min_odds": "-125",
@@ -502,14 +506,84 @@
      "close_line": "",
      "close_odds": "",
      "clv_prob_pp": null
+    },
+    {
+     "bet_id": "2026-12-31|nba|bam adebayo|REB|UNDER",
+     "date": "2026-12-31",
+     "sport": "nba",
+     "player": "Bam Adebayo",
+     "norm_player": "bam adebayo",
+     "team": "MIA",
+     "opp": "OKC",
+     "matchup": "MIA @ OKC",
+     "start_utc": "2027-01-01T01:00:00.000Z",
+     "market": "REB",
+     "side": "UNDER",
+     "book": "bet365",
+     "line": 9.5,
+     "open_odds": -120,
+     "units": 1.5,
+     "model_prob": "60.64",
+     "edge_prob": "6.09",
+     "catalyst": "0",
+     "catalyst_text": "",
+     "min_odds": "-125",
+     "first_shown_utc": "2026-12-31T13:37:52.279306+00:00",
+     "entries": 1,
+     "lines_seen": [
+      "9.5"
+     ],
+     "pulled_status": "",
+     "pulled_reasons": [],
+     "actual": "",
+     "result": "",
+     "net_units": "",
+     "close_line": "",
+     "close_odds": "",
+     "clv_prob_pp": null
+    },
+    {
+     "bet_id": "2026-12-31|nba|trey lyles|REB|OVER",
+     "date": "2026-12-31",
+     "sport": "nba",
+     "player": "Trey Lyles",
+     "norm_player": "trey lyles",
+     "team": "MIN",
+     "opp": "DEN",
+     "matchup": "DEN @ MIN",
+     "start_utc": "2026-12-31T21:00:00.000Z",
+     "market": "REB",
+     "side": "OVER",
+     "book": "bet365",
+     "line": 5.5,
+     "open_odds": 115,
+     "units": 1.5,
+     "model_prob": "50.64",
+     "edge_prob": "4.12",
+     "catalyst": "1",
+     "catalyst_text": "Starter promotion \u00b7 71 vacated team min \u00b7 Out: Bones Hyland (Out, 24m), Jaylen Clark (Out, 16m)",
+     "min_odds": "115",
+     "first_shown_utc": "2026-12-31T13:37:52.279306+00:00",
+     "entries": 1,
+     "lines_seen": [
+      "5.5"
+     ],
+     "pulled_status": "",
+     "pulled_reasons": [],
+     "actual": "",
+     "result": "",
+     "net_units": "",
+     "close_line": "",
+     "close_odds": "",
+     "clv_prob_pp": null
     }
    ],
    "summary": {
-    "picks": 5,
+    "picks": 7,
     "w": 0,
     "l": 0,
     "p": 0,
-    "pending": 5,
+    "pending": 7,
     "net_units": 0,
     "risked_units": 0,
     "roi": null

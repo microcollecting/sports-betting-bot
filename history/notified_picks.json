@@ -1,4 +1,45 @@
 {
-  "date": "",
-  "notified": {}
+  "date": "2026-12-31",
+  "notified": {
+    "2026-12-31|Bam Adebayo|REB|UNDER": {
+      "date": "2026-12-31",
+      "drop_notified": false,
+      "dropped": false,
+      "line": 9.5,
+      "market": "REB",
+      "notified": true,
+      "player": "Bam Adebayo",
+      "side": "UNDER"
+    },
+    "2026-12-31|Day'Ron Sharpe|REB|UNDER": {
+      "date": "2026-12-31",
+      "drop_notified": false,
+      "dropped": false,
+      "line": 9.5,
+      "market": "REB",
+      "notified": true,
+      "player": "Day'Ron Sharpe",
+      "side": "UNDER"
+    },
+    "2026-12-31|Ryan Kalkbrenner|REB|OVER": {
+      "date": "2026-12-31",
+      "drop_notified": false,
+      "dropped": false,
+      "line": 3.5,
+      "market": "REB",
+      "notified": true,
+      "player": "Ryan Kalkbrenner",
+      "side": "OVER"
+    },
+    "2026-12-31|Trey Lyles|REB|OVER": {
+      "date": "2026-12-31",
+      "drop_notified": false,
+      "dropped": false,
+      "line": 5.5,
+      "market": "REB",
+      "notified": true,
+      "player": "Trey Lyles",
+      "side": "OVER"
+    }
+  }
 }
