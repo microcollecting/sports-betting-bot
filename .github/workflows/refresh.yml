@@ -1,0 +1,81 @@
+name: Refresh picks
+
+on:
+  schedule:
+    # GitHub's minimum interval is 5 minutes. Cron is UTC; the guard keeps runs
+    # inside 8:00 AM–midnight America/New_York across EST and EDT.
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: sbb-pipeline
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: DST guard (8:00 AM to midnight ET)
+        id: guard
+        run: |
+          hour=$(TZ=America/New_York date +%H)
+          echo "Current America/New_York hour: ${hour}"
+          if [[ "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+            echo "Manual run; skipping the ET window guard."
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          if [[ "$hour" -ge 8 ]]; then
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Skipping: refresh window is 8:00 AM to midnight ET (now hour ${hour})."
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Check out repo
+        if: steps.guard.outputs.run == 'true'
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        if: steps.guard.outputs.run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        if: steps.guard.outputs.run == 'true'
+        run: pip install -r requirements.txt
+
+      - name: Require HF_TOKEN
+        if: steps.guard.outputs.run == 'true'
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          if [[ -z "${HF_TOKEN}" ]]; then
+            echo "HF_TOKEN is missing. Add a GitHub Actions repository secret named HF_TOKEN with a Hugging Face write token for therealeg/sports-betting-bot."
+            exit 1
+          fi
+          echo "HF_TOKEN is present."
+
+      - name: Check data feeds
+        if: steps.guard.outputs.run == 'true'
+        run: python3 scripts/check_feeds.py
+
+      - name: Refresh picks, capture closes, notify
+        if: steps.guard.outputs.run == 'true'
+        id: pipeline
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          NTFY_TOPIC: ${{ vars.NTFY_TOPIC || 'sbb-erik-c67f0b0c503d' }}
+          RESEARCH_DATA_DIR: ${{ github.workspace }}/research_data
+        run: python3 pipeline.py --mode refresh --push
+
+      - name: Commit state if changed
+        if: steps.guard.outputs.run == 'true'
+        env:
+          CHANGED: ${{ steps.pipeline.outputs.changed }}
+        run: bash scripts/commit_state.sh

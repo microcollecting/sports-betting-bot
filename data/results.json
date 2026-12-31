@@ -1,0 +1,77 @@
+{
+ "generatedAtUtc": "2026-12-31T11:49:24.864652+00:00",
+ "results": {
+  "2026-12-30|nba|tyrese maxey|PTS": {
+   "date": "2026-12-30",
+   "sport": "nba",
+   "player": "Tyrese Maxey",
+   "norm_player": "tyrese maxey",
+   "market": "PTS",
+   "actual": 34.0,
+   "dnp": false
+  },
+  "2026-12-30|nba|marcus smart|REB": {
+   "date": "2026-12-30",
+   "sport": "nba",
+   "player": "Marcus Smart",
+   "norm_player": "marcus smart",
+   "market": "REB",
+   "actual": 3.0,
+   "dnp": false
+  },
+  "2026-12-30|nba|collin gillespie|PTS": {
+   "date": "2026-12-30",
+   "sport": "nba",
+   "player": "Collin Gillespie",
+   "norm_player": "collin gillespie",
+   "market": "PTS",
+   "actual": 19.0,
+   "dnp": false
+  },
+  "2026-12-30|nba|reed sheppard|AST": {
+   "date": "2026-12-30",
+   "sport": "nba",
+   "player": "Reed Sheppard",
+   "norm_player": "reed sheppard",
+   "market": "AST",
+   "actual": 5.0,
+   "dnp": false
+  },
+  "2026-12-30|nba|devin booker|PTS": {
+   "date": "2026-12-30",
+   "sport": "nba",
+   "player": "Devin Booker",
+   "norm_player": "devin booker",
+   "market": "PTS",
+   "actual": 36.0,
+   "dnp": false
+  },
+  "2026-12-30|nba|brice sensabaugh|PTS": {
+   "date": "2026-12-30",
+   "sport": "nba",
+   "player": "Brice Sensabaugh",
+   "norm_player": "brice sensabaugh",
+   "market": "PTS",
+   "actual": 14.0,
+   "dnp": false
+  },
+  "2026-12-30|nba|allen graves|REB": {
+   "date": "2026-12-30",
+   "sport": "nba",
+   "player": "Allen Graves",
+   "norm_player": "allen graves",
+   "market": "REB",
+   "actual": 2.0,
+   "dnp": false
+  },
+  "2026-12-30|nba|collin gillespie|REB": {
+   "date": "2026-12-30",
+   "sport": "nba",
+   "player": "Collin Gillespie",
+   "norm_player": "collin gillespie",
+   "market": "REB",
+   "actual": 2.0,
+   "dnp": false
+  }
+ }
+}
