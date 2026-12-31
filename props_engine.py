@@ -67,8 +67,12 @@ LOG_FIELDS = [
     "clv_cents", "close_captured_at_utc", "actual", "result", "net_units",
     "graded_at_utc", "logged_at_utc",
     "min_odds", "price_as_of_utc", "pulled_at_utc", "pulled_reason",
-    "first_line", "first_odds",
+    "first_line", "first_odds", "close_source",
 ]
+CONSENSUS_BOOKS = ("DraftKings", "FanDuel", "Caesars", "BetMGM")
+STAR_USAGE_TIER = {("nba", "PTS"): 24.0, ("nba", "REB"): 9.0, ("nba", "AST"): 6.0}
+# Walk-forward mean residual (actual − proj) on cached 2026 NBA logs, last 10 dates.
+STAR_BIAS_LIFT = {("nba", "PTS"): 0.89, ("nba", "REB"): 0.18, ("nba", "AST"): 0.92}
 PULLED_RESULT = "pulled/moved"
 
 
@@ -159,6 +163,24 @@ def poisson_sf(k_line: float, lam: float) -> float:
         term *= lam / i
         cdf += term
     return max(0.0, min(1.0, 1.0 - cdf))
+
+
+def apply_star_bias_correction(pred_val: float, season_avg: float, sport: str, market: str) -> float:
+    """Lift high-usage NBA projections that ridge/season features shrink toward the mean."""
+    thresh = STAR_USAGE_TIER.get((sport, market))
+    lift = STAR_BIAS_LIFT.get((sport, market))
+    if thresh is None or lift is None:
+        return pred_val
+    if float(season_avg) >= thresh:
+        return pred_val + lift
+    return pred_val
+
+
+def probability_to_american(p: float) -> int:
+    p = min(0.98, max(0.02, float(p)))
+    if p < 0.5:
+        return int(round(100.0 * (1.0 - p) / p))
+    return int(round(-100.0 * p / (1.0 - p)))
 
 
 def ridge_fit_predict(X_tr: np.ndarray, y_tr: np.ndarray, X_te: np.ndarray, alpha: float = 80.0):
@@ -940,6 +962,7 @@ def build_nba_candidates(an_nba: dict, nba_inj: dict) -> list:
         for j, idx in enumerate(sub_idx):
             r = today_rows[idx]
             pred_val = max(0.2, float(preds[j]))
+            pred_val = apply_star_bias_correction(pred_val, r["feats"][f"s_{stat}"], "nba", mkt)
             cand = evaluate_candidate(
                 pdata=r["pdata"],
                 pred_val=pred_val,
@@ -1222,18 +1245,31 @@ def calibrated_p_over(sport: str, market: str, line: float, mu: float, raw_p_ove
     return 1.0 / (1.0 + math.exp(-z))
 
 
+def _two_sided_novig(sd: dict, line: float, side: str) -> float | None:
+    opp = "under" if side == "over" else "over"
+    if side in sd and opp in sd and abs(sd[side]["line"] - line) < 1e-6 and abs(sd[opp]["line"] - line) < 1e-6:
+        a = american_to_breakeven(sd[side]["odds"])
+        c = american_to_breakeven(sd[opp]["odds"])
+        return a / (a + c)
+    return None
+
+
 def market_novig_for_side(books: dict, line: float, side: str, side_odds: int) -> tuple:
     # No-vig market probability for the given side at the given line.
-    # Uses both sides at the same book, else opposite side at another book at the same line,
-    # else devigs the posted side by removing half a typical ~4.8% hold.
+    # Prefer a two-sided bet365 pair; otherwise the no-vig consensus of DK/FD/Caesars/BetMGM
+    # books that post both sides at the same line. Cross-book pairs are used only when a
+    # two-sided price exists somewhere. Half-hold on a one-sided price is the last resort.
     opp = "under" if side == "over" else "over"
+    b365 = _two_sided_novig(books.get("bet365") or {}, line, side)
+    if b365 is not None:
+        return float(b365), "same-book pair"
     pairs = []
-    for b, sd in books.items():
-        if side in sd and opp in sd and abs(sd[side]["line"] - line) < 1e-6 and abs(sd[opp]["line"] - line) < 1e-6:
-            a = american_to_breakeven(sd[side]["odds"]); c = american_to_breakeven(sd[opp]["odds"])
-            pairs.append(a / (a + c))
+    for b in CONSENSUS_BOOKS:
+        nv = _two_sided_novig(books.get(b) or {}, line, side)
+        if nv is not None:
+            pairs.append(nv)
     if pairs:
-        return float(np.mean(pairs)), "same-book pair"
+        return float(np.mean(pairs)), "consensus two-sided"
     so = [american_to_breakeven(sd[side]["odds"]) for sd in books.values() if side in sd and abs(sd[side]["line"] - line) < 1e-6]
     oo = [american_to_breakeven(sd[opp]["odds"]) for sd in books.values() if opp in sd and abs(sd[opp]["line"] - line) < 1e-6]
     if so and oo:
@@ -1809,6 +1845,9 @@ def append_picks_to_log(picks: list) -> int:
             "price_as_of_utc": o.get("price_as_of_utc", ""),
             "pulled_at_utc": "",
             "pulled_reason": "",
+            "first_line": str(o["line"]),
+            "first_odds": str(o["odds"]),
+            "close_source": "",
         })
         existing.add(bid)
         added += 1
@@ -1816,21 +1855,79 @@ def append_picks_to_log(picks: list) -> int:
     return added
 
 
+def _close_row_open(r: dict) -> bool:
+    # Capture CLV for pending picks and for picks later marked pulled/moved.
+    return (not r.get("result")) or r.get("result") == PULLED_RESULT
+
+
+def _in_close_window(r: dict, now_utc: datetime) -> bool:
+    start_dt = parse_utc(r.get("start_utc", ""))
+    if not start_dt:
+        return False
+    mins_to_start = (start_dt - now_utc).total_seconds() / 60.0
+    if mins_to_start > 40.0:
+        return False
+    if mins_to_start < -45.0 and r.get("close_odds"):
+        return False
+    return True
+
+
+def resolve_close_quote(pdata: dict | None, book: str, side: str, line: float):
+    """Return (close_line, close_odds, source) using bet365, other-side, then consensus."""
+    side_l = side.lower()
+    opp = "under" if side_l == "over" else "over"
+    books = (pdata or {}).get("books") or {}
+    b365 = books.get("bet365") or {}
+    exact = b365.get(side_l)
+    if exact and abs(float(exact["line"]) - float(line)) < 1e-6:
+        return float(exact["line"]), int(exact["odds"]), "bet365"
+    other = b365.get(opp)
+    if other:
+        p_ours = max(0.02, min(0.98, 1.0 - american_to_breakeven(int(other["odds"]))))
+        return float(other["line"]), probability_to_american(p_ours), "bet365_other_side"
+    quotes = []
+    for b in CONSENSUS_BOOKS:
+        q = (books.get(b) or {}).get(side_l)
+        if q and abs(float(q["line"]) - float(line)) < 1e-6:
+            quotes.append(int(q["odds"]))
+    if quotes:
+        quotes.sort()
+        return float(line), int(quotes[len(quotes) // 2]), "consensus"
+    own = (books.get(book) or {}).get(side_l)
+    if own:
+        return float(own["line"]), int(own["odds"]), book
+    return None
+
+
+def _write_close(r: dict, c_line: float, c_odds: int, source: str, now_utc: datetime) -> None:
+    c_prob = american_to_breakeven(c_odds) * 100.0
+    o_prob = float(r["open_prob"])
+    o_line = float(r["line"])
+    line_delta = (c_line - o_line) if r["side"] == "OVER" else (o_line - c_line)
+    clv_pp = (c_prob - o_prob) + (line_delta * 4.0)
+    clv_cents = int(round(c_odds - int(float(r["open_odds"])))) if abs(c_line - o_line) < 1e-6 else int(round(clv_pp * 4.0))
+    r["close_line"] = str(c_line)
+    r["close_odds"] = str(c_odds)
+    r["close_prob"] = f"{c_prob:.2f}"
+    r["clv_prob_pp"] = f"{clv_pp:.2f}"
+    r["clv_cents"] = str(clv_cents)
+    r["close_captured_at_utc"] = now_utc.isoformat()
+    r["close_source"] = source
+
+
 def capture_closing_lines() -> int:
     """
-    Safe to run repeatedly every 15-30 min during game windows.
-    Captures closing lines for today's logged bets when now is within 30 min before
-    start_time (up to +10 min after start if no close was captured yet).
+    Capture closing lines from 40 min before tip through 45 min after start.
+    Includes pulled/moved rows, which previously blocked every Dec 30 capture.
     """
     rows = load_log_rows()
     if not rows:
         return 0
     now_utc = datetime.now(timezone.utc)
-    today_et = today_et_str()
 
-    # Check which sports need a live fetch
-    need_nba = any(r["sport"] == "nba" and r["date"] == today_et and not r["result"] for r in rows)
-    need_nhl = any(r["sport"] == "nhl" and r["date"] == today_et and not r["result"] for r in rows)
+    pending = [r for r in rows if _close_row_open(r) and _in_close_window(r, now_utc)]
+    need_nba = any(r["sport"] == "nba" for r in pending)
+    need_nhl = any(r["sport"] == "nhl" for r in pending)
     live = {}
     if need_nba:
         try:
@@ -1845,50 +1942,29 @@ def capture_closing_lines() -> int:
 
     updated = 0
     for r in rows:
-        if r["date"] != today_et or r["result"]:
+        if not _close_row_open(r) or not _in_close_window(r, now_utc):
             continue
         start_dt = parse_utc(r.get("start_utc", ""))
-        if not start_dt:
-            continue
         mins_to_start = (start_dt - now_utc).total_seconds() / 60.0
-        # Capture window: from 35 min before start to 10 min after start (if not yet captured)
-        # Keep refreshing inside [0, 35] so the 5-min-before-start run locks the true close!
-        if mins_to_start > 35.0:
-            continue
         if mins_to_start < -10.0 and r.get("close_odds"):
             continue
-        sp_live = live.get(r["sport"], {})
-        pdata = sp_live.get((norm_name(r["player"]), r["market"]))
-        if not pdata:
+        player_key = abbrev_key(r["player"]) if r["sport"] == "nhl" else norm_name(r["player"])
+        # NBA grouped keys use norm_name; NHL uses norm_name too in fetch_an_props.
+        pdata = (live.get(r["sport"]) or {}).get((norm_name(r["player"]), r["market"]))
+        if pdata is None and r["sport"] == "nhl":
+            pdata = (live.get(r["sport"]) or {}).get((player_key, r["market"]))
+        resolved = resolve_close_quote(pdata, r["book"], r["side"], float(r["line"]))
+        source = None
+        if resolved:
+            c_line, c_odds, source = resolved
+        elif mins_to_start <= 0 and not r.get("close_odds"):
+            # Game started and the live board no longer has a usable quote.
+            c_line = float(r.get("line") or 0)
+            c_odds = int(float(r.get("open_odds") or 0))
+            source = "last_logged"
+        else:
             continue
-        bname = r["book"]
-        side_l = r["side"].lower()
-        offer = (pdata["books"].get(bname) or {}).get(side_l)
-        if not offer:
-            # Fallback to consensus/bet365 if original book pulled early
-            for fb in ("bet365", "DraftKings", "FanDuel", "Caesars"):
-                offer = (pdata["books"].get(fb) or {}).get(side_l)
-                if offer:
-                    break
-        if not offer:
-            continue
-
-        c_line = float(offer["line"])
-        c_odds = int(offer["odds"])
-        c_prob = american_to_breakeven(c_odds) * 100.0
-        o_prob = float(r["open_prob"])
-        o_line = float(r["line"])
-        # Line movement adjustment (~2.5 pp per 0.5 pt move in our favor)
-        line_delta = (c_line - o_line) if r["side"] == "OVER" else (o_line - c_line)
-        clv_pp = (c_prob - o_prob) + (line_delta * 4.0)
-        clv_cents = int(round(c_odds - int(r["open_odds"]))) if abs(c_line - o_line) < 1e-6 else int(round(clv_pp * 4.0))
-
-        r["close_line"] = str(c_line)
-        r["close_odds"] = str(c_odds)
-        r["close_prob"] = f"{c_prob:.2f}"
-        r["clv_prob_pp"] = f"{clv_pp:.2f}"
-        r["clv_cents"] = str(clv_cents)
-        r["close_captured_at_utc"] = now_utc.isoformat()
+        _write_close(r, c_line, c_odds, source, now_utc)
         updated += 1
 
     if updated:
@@ -2035,7 +2111,7 @@ def dedupe_logged_picks(rows: list[dict]) -> list[dict]:
                 e["actual"] = g["actual"]
         for g in reversed(grp):
             if g.get("close_odds"):
-                for k in ("close_line", "close_odds", "close_prob", "close_captured_at_utc"):
+                for k in ("close_line", "close_odds", "close_prob", "close_captured_at_utc", "close_source"):
                     e[k] = g.get(k, "")
                 break
         e["entries"] = len(grp)

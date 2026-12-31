@@ -165,20 +165,31 @@
       return out;
     }
 
+    function twoSided(sd, line, side) {
+      const opp = side === 'over' ? 'under' : 'over';
+      if (sd && sd[side] && sd[opp] && same(sd[side].line, line) && same(sd[opp].line, line)) {
+        const x = breakeven(sd[side].odds), y = breakeven(sd[opp].odds);
+        return x / (x + y);
+      }
+      return null;
+    }
+
     function market(books, line, side, odds) {
       const opp = side === 'over' ? 'under' : 'over';
-      const pairs = [], ss = [], oo = [];
-      for (const sd of Object.values(books)) {
-        const a = sd[side] && same(sd[side].line, line);
-        const c = sd[opp] && same(sd[opp].line, line);
-        if (a && c) {
-          const x = breakeven(sd[side].odds), y = breakeven(sd[opp].odds);
-          pairs.push(x / (x + y));
-        }
-        if (a) ss.push(breakeven(sd[side].odds));
-        if (c) oo.push(breakeven(sd[opp].odds));
+      const b365 = twoSided(books.bet365, line, side);
+      if (b365 != null) return [b365, 'same-book pair'];
+      const named = ['DraftKings', 'FanDuel', 'Caesars', 'BetMGM'];
+      const pairs = [];
+      for (const b of named) {
+        const nv = twoSided(books[b], line, side);
+        if (nv != null) pairs.push(nv);
       }
-      if (pairs.length) return [mean(pairs), 'same-book pair'];
+      if (pairs.length) return [mean(pairs), 'consensus two-sided'];
+      const ss = [], oo = [];
+      for (const sd of Object.values(books)) {
+        if (sd[side] && same(sd[side].line, line)) ss.push(breakeven(sd[side].odds));
+        if (sd[opp] && same(sd[opp].line, line)) oo.push(breakeven(sd[opp].odds));
+      }
       if (ss.length && oo.length) {
         const a = mean(ss), c = mean(oo);
         return [a / (a + c), 'cross-book pair'];
