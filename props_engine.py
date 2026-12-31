@@ -1865,11 +1865,8 @@ def _in_close_window(r: dict, now_utc: datetime) -> bool:
     if not start_dt:
         return False
     mins_to_start = (start_dt - now_utc).total_seconds() / 60.0
-    if mins_to_start > 40.0:
-        return False
-    if mins_to_start < -45.0 and r.get("close_odds"):
-        return False
-    return True
+    # Only the live close window: 40 min before tip through 45 min after start.
+    return -45.0 <= mins_to_start <= 40.0
 
 
 def resolve_close_quote(pdata: dict | None, book: str, side: str, line: float):
