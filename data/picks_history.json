@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2026-12-31T13:37:54.371432+00:00",
+ "generatedAtUtc": "2026-12-31T13:39:44.589648+00:00",
  "dates": [
   "2026-12-30",
   "2026-12-31"
@@ -46,9 +46,9 @@
      "actual": "34",
      "result": "L",
      "net_units": "-1.000",
-     "close_line": "27.5",
-     "close_odds": "-112",
-     "clv_prob_pp": -6.39
+     "close_line": "",
+     "close_odds": "",
+     "clv_prob_pp": null
     },
     {
      "bet_id": "2026-12-30|nba|marcus smart|REB|UNDER",
@@ -83,9 +83,9 @@
      "actual": "3",
      "result": "L",
      "net_units": "-1.500",
-     "close_line": "2.5",
-     "close_odds": "135",
-     "clv_prob_pp": 0.0
+     "close_line": "",
+     "close_odds": "",
+     "clv_prob_pp": null
     },
     {
      "bet_id": "2026-12-30|nba|collin gillespie|PTS|OVER",
@@ -121,9 +121,9 @@
      "actual": "19",
      "result": "W",
      "net_units": "1.500",
-     "close_line": "10.5",
-     "close_odds": "-110",
-     "clv_prob_pp": 2.38
+     "close_line": "",
+     "close_odds": "",
+     "clv_prob_pp": null
     },
     {
      "bet_id": "2026-12-30|nba|reed sheppard|AST|UNDER",
@@ -160,9 +160,9 @@
      "actual": "5",
      "result": "L",
      "net_units": "-1.500",
-     "close_line": "2.5",
-     "close_odds": "105",
-     "clv_prob_pp": 0.0
+     "close_line": "",
+     "close_odds": "",
+     "clv_prob_pp": null
     },
     {
      "bet_id": "2026-12-30|nba|devin booker|PTS|UNDER",
@@ -198,9 +198,9 @@
      "actual": "36",
      "result": "L",
      "net_units": "-1.000",
-     "close_line": "29.5",
-     "close_odds": "-105",
-     "clv_prob_pp": 1.73
+     "close_line": "",
+     "close_odds": "",
+     "clv_prob_pp": null
     },
     {
      "bet_id": "2026-12-30|nba|brice sensabaugh|PTS|OVER",
@@ -235,9 +235,9 @@
      "actual": "14",
      "result": "W",
      "net_units": "1.200",
-     "close_line": "6.5",
-     "close_odds": "-125",
-     "clv_prob_pp": 0.0
+     "close_line": "",
+     "close_odds": "",
+     "clv_prob_pp": null
     },
     {
      "bet_id": "2026-12-30|nba|allen graves|REB|OVER",
@@ -272,9 +272,9 @@
      "actual": "2",
      "result": "L",
      "net_units": "-1.500",
-     "close_line": "4.5",
-     "close_odds": "-112",
-     "clv_prob_pp": 0.0
+     "close_line": "",
+     "close_odds": "",
+     "clv_prob_pp": null
     },
     {
      "bet_id": "2026-12-30|nba|collin gillespie|REB|OVER",
@@ -309,9 +309,9 @@
      "actual": "2",
      "result": "L",
      "net_units": "-1.500",
-     "close_line": "2.5",
-     "close_odds": "-145",
-     "clv_prob_pp": 12.63
+     "close_line": "",
+     "close_odds": "",
+     "clv_prob_pp": null
     }
    ],
    "summary": {
