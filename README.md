@@ -34,7 +34,7 @@ The Top 5 pipeline runs on GitHub Actions and pushes the static Space at [therea
 
 Each refresh run grades if needed, rebuilds today's Top 5, then captures closing lines without grading a second time. Hugging Face is updated and state is committed back to this repo only when JSON outputs change (timestamps ignored) or ledger/game-log/notification state changes. Both workflows share the `sbb-pipeline` concurrency group with `cancel-in-progress: false`, so overlapping runs queue.
 
-Manual runs: GitHub → Actions → choose **Daily grading** or **Refresh picks** → **Run workflow**. Manual runs skip the ET hour guard.
+Manual runs: GitHub → Actions → choose **Daily grading** or **Refresh picks** → **Run workflow**. Manual runs skip the ET hour guard. A push to `main` that changes code also starts **Refresh picks**.
 
 Required secret: `HF_TOKEN` (Hugging Face write token). Optional repo variable: `NTFY_TOPIC` (defaults to `sbb-erik-c67f0b0c503d`). Subscribe to that topic in the ntfy app for new-pick alerts.
 
