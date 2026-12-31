@@ -43,8 +43,8 @@
     },
     "2026-12-31|Evan Mobley|REB|UNDER": {
       "date": "2026-12-31",
-      "drop_notified": false,
-      "dropped": false,
+      "drop_notified": true,
+      "dropped": true,
       "line": 8.5,
       "market": "REB",
       "notified": true,
@@ -60,6 +60,16 @@
       "notified": true,
       "player": "Ryan Kalkbrenner",
       "side": "OVER"
+    },
+    "2026-12-31|Sandro Mamukelashvili|REB|UNDER": {
+      "date": "2026-12-31",
+      "drop_notified": false,
+      "dropped": false,
+      "line": 4.5,
+      "market": "REB",
+      "notified": true,
+      "player": "Sandro Mamukelashvili",
+      "side": "UNDER"
     },
     "2026-12-31|Trey Lyles|REB|OVER": {
       "date": "2026-12-31",
