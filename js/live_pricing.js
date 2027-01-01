@@ -364,9 +364,21 @@
     return { offer, review };
   }
 
+  function abbrevKey(name) {
+    const n = normName(name);
+    const parts = n.split(' ').filter(Boolean);
+    return parts.length >= 2 ? (parts[0][0] + ' ' + parts[parts.length - 1]) : n;
+  }
+
+  function defaultGate(sport, market) {
+    if ((sport === 'nba' && market === 'AST') || (sport === 'nhl' && market === 'PTS')) return 0.06;
+    return 0.05;
+  }
+
   function build(model, rawFeeds, fetchedAt, now = new Date()) {
     const today = day(now);
-    if (model.dateEt !== today) {
+    const staleModelFallback = model.dateEt !== today;
+    if (staleModelFallback && !(model.fallbackBaselines && Object.keys(model.fallbackBaselines).length)) {
       throw new Error('The precomputed model is for ' + model.dateEt + ', not today');
     }
     const feeds = {};
@@ -375,7 +387,32 @@
     }
     const ctx = context(model);
     const candidates = [], models = {};
-    model.players.forEach((p, i) => {
+    let activePlayers = model.players;
+    if (staleModelFallback) {
+      activePlayers = [];
+      const fb = model.fallbackBaselines || {};
+      for (const sport of Object.keys(feeds)) {
+        for (const d of feeds[sport].grouped.values()) {
+          const pkey = sport === 'nba' ? d.norm_player : abbrevKey(d.player);
+          const base = fb[sport + '|' + pkey + '|' + d.market];
+          if (!base) continue;
+          const gate = defaultGate(sport, d.market);
+          activePlayers.push({
+            sport, player: d.player, norm_player: d.norm_player, pos: d.pos || '',
+            team: d.team, opp: d.opp, matchup: d.matchup, event_id: d.event_id,
+            start_utc: d.start_utc, start_et: d.start_utc ? clock(new Date(d.start_utc)) : '',
+            game_date_et: d.game_date_et, market: d.market,
+            pred_val: base.pred_val, model_proj: round(base.pred_val),
+            resid_sd: base.resid_sd, is_poisson: !!base.is_poisson,
+            has_catalyst: false, catalyst_text: '', catalyst_side: 'OVER',
+            gates: { OVER: gate, UNDER: gate },
+            role: base.role || null, vacated: 0, vacated_reason: '',
+            snapshot_flags: {}, extra: {}
+          });
+        }
+      }
+    }
+    activePlayers.forEach((p, i) => {
       p._id = i;
       models[p.sport + '|' + p.norm_player + '|' + p.market] = p;
     });
@@ -386,7 +423,7 @@
       }
     }
 
-    for (const m of model.players) {
+    for (const m of activePlayers) {
       const feed = feeds[m.sport];
       const d = feed && feed.grouped.get(m.norm_player + '|' + m.market);
       if (!d) continue;
@@ -473,7 +510,7 @@
         nhlProps: feeds.nhl ? feeds.nhl.grouped.size : 0,
         nhlBet365Posted: !!(feeds.nhl && feeds.nhl.booksSeen.includes('bet365'))
       },
-      unmatched, evaluateEarlier
+      unmatched, evaluateEarlier, staleModelFallback, modelDateEt: model.dateEt, dateEt: today
     };
   }
 

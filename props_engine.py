@@ -2502,6 +2502,55 @@ def build_live_model(inputs: list, reviewed: list, generated_at: str) -> dict:
             if isinstance(node, ast.Dict):
                 aliases[sport] = ast.literal_eval(node)
 
+    # Compact league-wide player baselines for browser-side stale-day fallback
+    # (when the server model is from yesterday and the user opens the page before the next cron run).
+    fallback_baselines = {}
+    default_sd = {("nba", "PTS"): 6.2, ("nba", "REB"): 2.9, ("nba", "AST"): 2.3, ("nhl", "SOG"): 1.0, ("nhl", "PTS"): 1.0}
+    for sp, mkt in (("nba", "PTS"), ("nba", "REB"), ("nba", "AST"), ("nhl", "SOG"), ("nhl", "PTS")):
+        cal_res = markets.get(f"{sp}_{mkt}", {}).get("resid_model")
+        if cal_res and len(cal_res) >= 20 and sp == "nba":
+            default_sd[(sp, mkt)] = round(float(np.std(cal_res)), 3)
+    for sp in ("nba", "nhl"):
+        mc = min_col[sp]
+        mkts = ("PTS", "REB", "AST") if sp == "nba" else ("SOG", "PTS")
+        min_floor = 18.0 if sp == "nba" else 13.0
+        for pkey, g in forms.get(sp, {}).items():
+            if g is None or len(g) < 5:
+                continue
+            season_min = float(g[mc].mean())
+            if season_min < min_floor:
+                continue
+            l10 = g.tail(10)
+            l5 = g.tail(5)
+            l5_min = float(l5[mc].mean())
+            for mkt in mkts:
+                sc = stat_col[(sp, mkt)]
+                if sc not in g.columns:
+                    continue
+                s_val = float(g[sc].mean())
+                l10_val = float(l10[sc].mean())
+                l5_val = float(l5[sc].mean())
+                pred = 0.45 * s_val + 0.35 * l10_val + 0.20 * l5_val
+                if sp == "nba":
+                    tier = STAR_USAGE_TIER.get((sp, mkt))
+                    if tier is not None and pred >= tier:
+                        pred += STAR_BIAS_LIFT.get((sp, mkt), 0.0)
+                pred = max(0.08, pred)
+                role_obj = {
+                    "season_min": round(season_min, 2),
+                    "l5_min": round(l5_min, 2),
+                    "l5_stat": round(l5_val, 2),
+                    "summary": f"min season {season_min:.1f} / L5 {l5_min:.1f}; {mkt} season {s_val:.1f} / L5 {l5_val:.1f}",
+                }
+                if sp == "nba" and "starter" in g.columns:
+                    role_obj["l5_starter"] = round(float(l5["starter"].mean()), 2)
+                fallback_baselines[f"{sp}|{pkey}|{mkt}"] = {
+                    "pred_val": round(pred, 3),
+                    "resid_sd": default_sd[(sp, mkt)],
+                    "is_poisson": sp == "nhl",
+                    "role": role_obj,
+                }
+
     return {
         "version": 1,
         "generatedAtUtc": generated_at,
@@ -2531,6 +2580,7 @@ def build_live_model(inputs: list, reviewed: list, generated_at: str) -> dict:
             "stakeThresholds": [6.0, 9.0],
         },
         "players": players,
+        "fallbackBaselines": fallback_baselines,
     }
 
 

@@ -734,7 +734,9 @@
     if (liveState.status === 'live' && propsData.dateEt !== todayEtIso()) {
       noticesHtml += '<div class="warn-banner">The date has changed. Refresh prices to load today’s bets.</div>';
     }
-    if (liveState.status === 'live' && propsData.generatedAtUtc &&
+    if (liveState.status === 'live' && propsData.staleModelFallback) {
+      noticesHtml += '<div class="info-banner">Live today’s slate (' + esc(propsData.dateEt) + ') priced in-browser from player baselines while waiting for today’s first scheduled server refresh (last server model: ' + esc(propsData.modelDateEt || updatedStr) + '). Injury catalysts will attach once the server refreshes.</div>';
+    } else if (liveState.status === 'live' && propsData.generatedAtUtc &&
         (Date.now() - new Date(propsData.generatedAtUtc).getTime()) > 90 * 60000) {
       noticesHtml += '<div class="info-banner">Prices are live, but the model was last updated ' + esc(updatedStr) + '. Injuries and roles may have changed since then.</div>';
     }
@@ -748,7 +750,7 @@
       noticesHtml += '<div class="info-banner">Only <strong>' + picks.length + '</strong> bet' + (picks.length === 1 ? '' : 's') + ' cleared the strict qualification gate today at ' + esc(bookBasisLabel(allBooks)) + ' (target is 3–5; never padded with weak picks).</div>';
     }
     if (propsData && propsData.feedStatus && !propsData.feedStatus.nhlBet365Posted && isPrimaryOnlyMode(allBooks)) {
-      noticesHtml += '<div class="info-banner">ℹ️ bet365 Ohio has not posted NHL player props yet for today\'s slate. Toggle <strong>Compare all books</strong> above to include NHL prop edges on DraftKings, FanDuel, Caesars, and BetMGM.</div>';
+      noticesHtml += '<div class="info-banner">ℹ️ Action Network does not carry bet365 NHL player props (only DraftKings, FanDuel, Caesars, and BetMGM). Toggle <strong>Compare all books</strong> above to include NHL props from those books.</div>';
     }
 
     const cardsHtml = picks.length
@@ -1151,6 +1153,9 @@
           liveState = { status: 'live', fetchedAt: at, result, error: '' };
           propsData = {
             ...pRes,
+            dateEt: result.staleModelFallback ? result.dateEt : pRes.dateEt,
+            staleModelFallback: !!result.staleModelFallback,
+            modelDateEt: result.modelDateEt || pRes.dateEt,
             candidates: result.candidates,
             picks: [],
             booksAvailable: Array.from(new Set([PRIMARY_BOOK, ...result.booksAvailable])).sort(),
