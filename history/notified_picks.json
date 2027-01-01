@@ -93,8 +93,8 @@
     },
     "2027-01-01|Trae Young|AST|OVER": {
       "date": "2027-01-01",
-      "drop_notified": false,
-      "dropped": false,
+      "drop_notified": true,
+      "dropped": true,
       "line": 7.5,
       "market": "AST",
       "notified": true,
