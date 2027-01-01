@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2027-01-01T16:29:04.679242+00:00",
+ "generatedAtUtc": "2027-01-01T16:44:59.681943+00:00",
  "dates": [
   "2026-12-30",
   "2026-12-31",
@@ -860,11 +860,11 @@
      "line": 4.5,
      "open_odds": -125,
      "units": 1.0,
-     "model_prob": "60.65",
-     "edge_prob": "5.10",
+     "model_prob": "59.96",
+     "edge_prob": "5.42",
      "catalyst": "0",
      "catalyst_text": "",
-     "min_odds": "-125",
+     "min_odds": "-122",
      "first_shown_utc": "2027-01-01T14:01:54.284248+00:00",
      "entries": 1,
      "lines_seen": [
