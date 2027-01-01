@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2027-01-01T22:39:12.782979+00:00",
+ "generatedAtUtc": "2027-01-01T22:54:50.655357+00:00",
  "dates": [
   "2026-12-30",
   "2026-12-31",
@@ -971,11 +971,11 @@
      "line": 3.5,
      "open_odds": 105,
      "units": 2.0,
-     "model_prob": "56.27",
-     "edge_prob": "6.76",
+     "model_prob": "55.64",
+     "edge_prob": "8.02",
      "catalyst": "1",
      "catalyst_text": "30 vacated team min \u00b7 Out: Kyle Kuzma (Out, 30m)",
-     "min_odds": "-109",
+     "min_odds": "-106",
      "first_shown_utc": "2027-01-01T21:17:26.745942+00:00",
      "entries": 1,
      "lines_seen": [
@@ -1012,7 +1012,7 @@
      "catalyst_text": "74 vacated team min \u00b7 Out: Baba Miller (Out, 22m), Darius Garland (Out, 27m)",
      "min_odds": "-111",
      "first_shown_utc": "2027-01-01T21:17:26.745942+00:00",
-     "entries": 1,
+     "entries": 2,
      "lines_seen": [
       "10.5"
      ],
@@ -1049,8 +1049,9 @@
      "catalyst_text": "",
      "min_odds": "-125",
      "first_shown_utc": "2027-01-01T21:33:09.245169+00:00",
-     "entries": 1,
+     "entries": 2,
      "lines_seen": [
+      "3.5",
       "4.5"
      ],
      "pulled_status": "pulled/moved",
