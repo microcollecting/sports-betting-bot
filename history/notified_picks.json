@@ -13,13 +13,23 @@
     },
     "2027-01-01|Derrick White|PTS|UNDER": {
       "date": "2027-01-01",
-      "drop_notified": false,
-      "dropped": false,
+      "drop_notified": true,
+      "dropped": true,
       "line": 17.5,
       "market": "PTS",
       "notified": true,
       "player": "Derrick White",
       "side": "UNDER"
+    },
+    "2027-01-01|Keyonte George|AST|OVER": {
+      "date": "2027-01-01",
+      "drop_notified": false,
+      "dropped": false,
+      "line": 7.5,
+      "market": "AST",
+      "notified": true,
+      "player": "Keyonte George",
+      "side": "OVER"
     },
     "2027-01-01|Naji Marshall|REB|UNDER": {
       "date": "2027-01-01",
