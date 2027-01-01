@@ -1,85 +1,45 @@
 {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "notified": {
-    "2026-12-31|Bam Adebayo|REB|UNDER": {
-      "date": "2026-12-31",
-      "drop_notified": true,
-      "dropped": true,
-      "line": 9.5,
-      "market": "REB",
-      "notified": true,
-      "player": "Bam Adebayo",
-      "side": "UNDER"
-    },
-    "2026-12-31|Bennett Stirtz|REB|OVER": {
-      "date": "2026-12-31",
-      "drop_notified": true,
-      "dropped": true,
-      "line": 2.5,
-      "market": "REB",
-      "notified": true,
-      "player": "Bennett Stirtz",
-      "side": "OVER"
-    },
-    "2026-12-31|Brook Lopez|PTS|OVER": {
-      "date": "2026-12-31",
-      "drop_notified": true,
-      "dropped": true,
-      "line": 10.5,
-      "market": "PTS",
-      "notified": true,
-      "player": "Brook Lopez",
-      "side": "OVER"
-    },
-    "2026-12-31|Day'Ron Sharpe|REB|UNDER": {
-      "date": "2026-12-31",
-      "drop_notified": true,
-      "dropped": true,
-      "line": 9.5,
-      "market": "REB",
-      "notified": true,
-      "player": "Day'Ron Sharpe",
-      "side": "UNDER"
-    },
-    "2026-12-31|Evan Mobley|REB|UNDER": {
-      "date": "2026-12-31",
-      "drop_notified": true,
-      "dropped": true,
-      "line": 8.5,
-      "market": "REB",
-      "notified": true,
-      "player": "Evan Mobley",
-      "side": "UNDER"
-    },
-    "2026-12-31|Ryan Kalkbrenner|REB|OVER": {
-      "date": "2026-12-31",
-      "drop_notified": true,
-      "dropped": true,
-      "line": 3.5,
-      "market": "REB",
-      "notified": true,
-      "player": "Ryan Kalkbrenner",
-      "side": "OVER"
-    },
-    "2026-12-31|Sandro Mamukelashvili|REB|UNDER": {
-      "date": "2026-12-31",
-      "drop_notified": true,
-      "dropped": true,
+    "2027-01-01|Carter Bryant|REB|UNDER": {
+      "date": "2027-01-01",
+      "drop_notified": false,
+      "dropped": false,
       "line": 4.5,
       "market": "REB",
       "notified": true,
-      "player": "Sandro Mamukelashvili",
+      "player": "Carter Bryant",
       "side": "UNDER"
     },
-    "2026-12-31|Trey Lyles|REB|OVER": {
-      "date": "2026-12-31",
-      "drop_notified": true,
-      "dropped": true,
-      "line": 5.5,
+    "2027-01-01|Derrick White|PTS|UNDER": {
+      "date": "2027-01-01",
+      "drop_notified": false,
+      "dropped": false,
+      "line": 17.5,
+      "market": "PTS",
+      "notified": true,
+      "player": "Derrick White",
+      "side": "UNDER"
+    },
+    "2027-01-01|Naji Marshall|REB|UNDER": {
+      "date": "2027-01-01",
+      "drop_notified": false,
+      "dropped": false,
+      "line": 3.5,
       "market": "REB",
       "notified": true,
-      "player": "Trey Lyles",
-      "side": "OVER"
+      "player": "Naji Marshall",
+      "side": "UNDER"
+    },
+    "2027-01-01|Payton Pritchard|AST|UNDER": {
+      "date": "2027-01-01",
+      "drop_notified": false,
+      "dropped": false,
+      "line": 5.5,
+      "market": "AST",
+      "notified": true,
+      "player": "Payton Pritchard",
+      "side": "UNDER"
     }
   }
 }

@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2027-01-01T00:59:39.154193+00:00",
+ "generatedAtUtc": "2027-01-01T14:01:58.735147+00:00",
  "results": {
   "2026-12-30|nba|tyrese maxey|PTS": {
    "date": "2026-12-30",
@@ -100,6 +100,33 @@
    "actual": 4.0,
    "dnp": false
   },
+  "2026-12-31|nba|giannis antetokounmpo|REB": {
+   "date": "2026-12-31",
+   "sport": "nba",
+   "player": "Giannis Antetokounmpo",
+   "norm_player": "giannis antetokounmpo",
+   "market": "REB",
+   "actual": 13.0,
+   "dnp": false
+  },
+  "2026-12-31|nba|dayron sharpe|REB": {
+   "date": "2026-12-31",
+   "sport": "nba",
+   "player": "Day'Ron Sharpe",
+   "norm_player": "dayron sharpe",
+   "market": "REB",
+   "actual": 9.0,
+   "dnp": false
+  },
+  "2026-12-31|nba|bam adebayo|REB": {
+   "date": "2026-12-31",
+   "sport": "nba",
+   "player": "Bam Adebayo",
+   "norm_player": "bam adebayo",
+   "market": "REB",
+   "actual": 6.0,
+   "dnp": false
+  },
   "2026-12-31|nba|trey lyles|REB": {
    "date": "2026-12-31",
    "sport": "nba",
@@ -107,6 +134,15 @@
    "norm_player": "trey lyles",
    "market": "REB",
    "actual": 3.0,
+   "dnp": false
+  },
+  "2026-12-31|nba|bennett stirtz|REB": {
+   "date": "2026-12-31",
+   "sport": "nba",
+   "player": "Bennett Stirtz",
+   "norm_player": "bennett stirtz",
+   "market": "REB",
+   "actual": 1.0,
    "dnp": false
   },
   "2026-12-31|nba|evan mobley|REB": {
@@ -125,6 +161,15 @@
    "norm_player": "brook lopez",
    "market": "PTS",
    "actual": 9.0,
+   "dnp": false
+  },
+  "2026-12-31|nba|sandro mamukelashvili|REB": {
+   "date": "2026-12-31",
+   "sport": "nba",
+   "player": "Sandro Mamukelashvili",
+   "norm_player": "sandro mamukelashvili",
+   "market": "REB",
+   "actual": 2.0,
    "dnp": false
   }
  }

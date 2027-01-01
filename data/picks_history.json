@@ -1,8 +1,9 @@
 {
- "generatedAtUtc": "2027-01-01T00:59:39.154193+00:00",
+ "generatedAtUtc": "2027-01-01T14:01:58.735147+00:00",
  "dates": [
   "2026-12-30",
-  "2026-12-31"
+  "2026-12-31",
+  "2027-01-01"
  ],
  "days": {
   "2026-12-30": {
@@ -465,12 +466,12 @@
      "pulled_reasons": [
       "bet365 line pulled from feed"
      ],
-     "actual": "",
-     "result": "",
-     "net_units": "",
-     "close_line": "",
-     "close_odds": "",
-     "clv_prob_pp": null
+     "actual": "13",
+     "result": "L",
+     "net_units": "-1.500",
+     "close_line": "12.5",
+     "close_odds": "-115",
+     "clv_prob_pp": 0.0
     },
     {
      "bet_id": "2026-12-31|nba|dayron sharpe|REB|UNDER",
@@ -502,9 +503,9 @@
      "pulled_reasons": [
       "bet365 line moved from 9.5 to 8.5 (-105)"
      ],
-     "actual": "",
-     "result": "",
-     "net_units": "",
+     "actual": "9",
+     "result": "W",
+     "net_units": "0.833",
      "close_line": "9.5",
      "close_odds": "-125",
      "clv_prob_pp": 1.01
@@ -539,9 +540,9 @@
      "pulled_reasons": [
       "bet365 line pulled from feed"
      ],
-     "actual": "",
-     "result": "",
-     "net_units": "",
+     "actual": "6",
+     "result": "W",
+     "net_units": "1.250",
      "close_line": "8.5",
      "close_odds": "-110",
      "clv_prob_pp": 1.84
@@ -611,9 +612,9 @@
      ],
      "pulled_status": "",
      "pulled_reasons": [],
-     "actual": "",
-     "result": "",
-     "net_units": "",
+     "actual": "1",
+     "result": "L",
+     "net_units": "-1.500",
      "close_line": "2.5",
      "close_odds": "150",
      "clv_prob_pp": -1.67
@@ -716,9 +717,9 @@
      ],
      "pulled_status": "",
      "pulled_reasons": [],
-     "actual": "",
-     "result": "",
-     "net_units": "",
+     "actual": "2",
+     "result": "W",
+     "net_units": "1.530",
      "close_line": "4.5",
      "close_odds": "-112",
      "clv_prob_pp": 3.33
@@ -726,13 +727,168 @@
    ],
    "summary": {
     "picks": 11,
-    "w": 1,
-    "l": 5,
+    "w": 4,
+    "l": 7,
     "p": 0,
-    "pending": 5,
-    "net_units": -6.161,
-    "risked_units": 9.0,
-    "roi": -68.46
+    "pending": 0,
+    "net_units": -5.548,
+    "risked_units": 16.0,
+    "roi": -34.67
+   }
+  },
+  "2027-01-01": {
+   "date": "2027-01-01",
+   "picks": [
+    {
+     "bet_id": "2027-01-01|nba|payton pritchard|AST|UNDER",
+     "date": "2027-01-01",
+     "sport": "nba",
+     "player": "Payton Pritchard",
+     "norm_player": "payton pritchard",
+     "team": "BOS",
+     "opp": "UTA",
+     "matchup": "BOS @ UTA",
+     "start_utc": "2027-01-02T02:30:00.000Z",
+     "market": "AST",
+     "side": "UNDER",
+     "book": "bet365",
+     "line": 5.5,
+     "open_odds": -110,
+     "units": 2.0,
+     "model_prob": "62.68",
+     "edge_prob": "10.30",
+     "catalyst": "0",
+     "catalyst_text": "",
+     "min_odds": "-125",
+     "first_shown_utc": "2027-01-01T14:01:54.284248+00:00",
+     "entries": 1,
+     "lines_seen": [
+      "5.5"
+     ],
+     "pulled_status": "",
+     "pulled_reasons": [],
+     "actual": "",
+     "result": "",
+     "net_units": "",
+     "close_line": "",
+     "close_odds": "",
+     "clv_prob_pp": null
+    },
+    {
+     "bet_id": "2027-01-01|nba|naji marshall|REB|UNDER",
+     "date": "2027-01-01",
+     "sport": "nba",
+     "player": "Naji Marshall",
+     "norm_player": "naji marshall",
+     "team": "DAL",
+     "opp": "HOU",
+     "matchup": "DAL @ HOU",
+     "start_utc": "2027-01-02T01:30:00.000Z",
+     "market": "REB",
+     "side": "UNDER",
+     "book": "bet365",
+     "line": 3.5,
+     "open_odds": 100,
+     "units": 2.0,
+     "model_prob": "59.52",
+     "edge_prob": "9.52",
+     "catalyst": "0",
+     "catalyst_text": "",
+     "min_odds": "-119",
+     "first_shown_utc": "2027-01-01T14:01:54.284248+00:00",
+     "entries": 1,
+     "lines_seen": [
+      "3.5"
+     ],
+     "pulled_status": "",
+     "pulled_reasons": [],
+     "actual": "",
+     "result": "",
+     "net_units": "",
+     "close_line": "",
+     "close_odds": "",
+     "clv_prob_pp": null
+    },
+    {
+     "bet_id": "2027-01-01|nba|derrick white|PTS|UNDER",
+     "date": "2027-01-01",
+     "sport": "nba",
+     "player": "Derrick White",
+     "norm_player": "derrick white",
+     "team": "BOS",
+     "opp": "UTA",
+     "matchup": "BOS @ UTA",
+     "start_utc": "2027-01-02T02:30:00.000Z",
+     "market": "PTS",
+     "side": "UNDER",
+     "book": "bet365",
+     "line": 17.5,
+     "open_odds": -105,
+     "units": 1.5,
+     "model_prob": "57.53",
+     "edge_prob": "6.31",
+     "catalyst": "0",
+     "catalyst_text": "",
+     "min_odds": "-110",
+     "first_shown_utc": "2027-01-01T14:01:54.284248+00:00",
+     "entries": 1,
+     "lines_seen": [
+      "17.5"
+     ],
+     "pulled_status": "",
+     "pulled_reasons": [],
+     "actual": "",
+     "result": "",
+     "net_units": "",
+     "close_line": "",
+     "close_odds": "",
+     "clv_prob_pp": null
+    },
+    {
+     "bet_id": "2027-01-01|nba|carter bryant|REB|UNDER",
+     "date": "2027-01-01",
+     "sport": "nba",
+     "player": "Carter Bryant",
+     "norm_player": "carter bryant",
+     "team": "SAS",
+     "opp": "WAS",
+     "matchup": "SAS @ WAS",
+     "start_utc": "2027-01-01T22:00:00.000Z",
+     "market": "REB",
+     "side": "UNDER",
+     "book": "bet365",
+     "line": 4.5,
+     "open_odds": -125,
+     "units": 1.0,
+     "model_prob": "60.67",
+     "edge_prob": "5.12",
+     "catalyst": "0",
+     "catalyst_text": "",
+     "min_odds": "-125",
+     "first_shown_utc": "2027-01-01T14:01:54.284248+00:00",
+     "entries": 1,
+     "lines_seen": [
+      "4.5"
+     ],
+     "pulled_status": "",
+     "pulled_reasons": [],
+     "actual": "",
+     "result": "",
+     "net_units": "",
+     "close_line": "",
+     "close_odds": "",
+     "clv_prob_pp": null
+    }
+   ],
+   "summary": {
+    "picks": 4,
+    "w": 0,
+    "l": 0,
+    "p": 0,
+    "pending": 4,
+    "net_units": 0,
+    "risked_units": 0,
+    "roi": null
    }
   }
  }
