@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2026-12-31T19:45:13.366646+00:00",
+ "generatedAtUtc": "2027-01-01T00:59:39.154193+00:00",
  "dates": [
   "2026-12-30",
   "2026-12-31"
@@ -356,9 +356,9 @@
      ],
      "pulled_status": "",
      "pulled_reasons": [],
-     "actual": "",
-     "result": "",
-     "net_units": "",
+     "actual": "2",
+     "result": "L",
+     "net_units": "-2.000",
      "close_line": "3.5",
      "close_odds": "-125",
      "clv_prob_pp": 0.0
@@ -391,9 +391,9 @@
      ],
      "pulled_status": "",
      "pulled_reasons": [],
-     "actual": "",
-     "result": "",
-     "net_units": "",
+     "actual": "14",
+     "result": "L",
+     "net_units": "-1.500",
      "close_line": "7.5",
      "close_odds": "-125",
      "clv_prob_pp": 0.0
@@ -428,9 +428,9 @@
      "pulled_reasons": [
       "bet365 line pulled from feed"
      ],
-     "actual": "",
-     "result": "",
-     "net_units": "",
+     "actual": "4",
+     "result": "W",
+     "net_units": "1.339",
      "close_line": "6.5",
      "close_odds": "-105",
      "clv_prob_pp": -1.61
@@ -505,9 +505,9 @@
      "actual": "",
      "result": "",
      "net_units": "",
-     "close_line": "",
-     "close_odds": "",
-     "clv_prob_pp": null
+     "close_line": "9.5",
+     "close_odds": "-125",
+     "clv_prob_pp": 1.01
     },
     {
      "bet_id": "2026-12-31|nba|bam adebayo|REB|UNDER",
@@ -542,9 +542,9 @@
      "actual": "",
      "result": "",
      "net_units": "",
-     "close_line": "",
-     "close_odds": "",
-     "clv_prob_pp": null
+     "close_line": "8.5",
+     "close_odds": "-110",
+     "clv_prob_pp": 1.84
     },
     {
      "bet_id": "2026-12-31|nba|trey lyles|REB|OVER",
@@ -576,12 +576,12 @@
      "pulled_reasons": [
       "bet365 line moved from over 5.5; now only under 5.5 (-125) posted"
      ],
-     "actual": "",
-     "result": "",
-     "net_units": "",
-     "close_line": "",
-     "close_odds": "",
-     "clv_prob_pp": null
+     "actual": "3",
+     "result": "L",
+     "net_units": "-1.500",
+     "close_line": "5.5",
+     "close_odds": "115",
+     "clv_prob_pp": 0.0
     },
     {
      "bet_id": "2026-12-31|nba|bennett stirtz|REB|OVER",
@@ -614,9 +614,9 @@
      "actual": "",
      "result": "",
      "net_units": "",
-     "close_line": "",
-     "close_odds": "",
-     "clv_prob_pp": null
+     "close_line": "2.5",
+     "close_odds": "150",
+     "clv_prob_pp": -1.67
     },
     {
      "bet_id": "2026-12-31|nba|evan mobley|REB|UNDER",
@@ -646,9 +646,9 @@
      ],
      "pulled_status": "",
      "pulled_reasons": [],
-     "actual": "",
-     "result": "",
-     "net_units": "",
+     "actual": "10",
+     "result": "L",
+     "net_units": "-1.000",
      "close_line": "8.5",
      "close_odds": "102",
      "clv_prob_pp": -0.5
@@ -681,9 +681,9 @@
      ],
      "pulled_status": "",
      "pulled_reasons": [],
-     "actual": "",
-     "result": "",
-     "net_units": "",
+     "actual": "9",
+     "result": "L",
+     "net_units": "-1.500",
      "close_line": "10.5",
      "close_odds": "-110",
      "clv_prob_pp": -2.16
@@ -719,20 +719,20 @@
      "actual": "",
      "result": "",
      "net_units": "",
-     "close_line": "",
-     "close_odds": "",
-     "clv_prob_pp": null
+     "close_line": "4.5",
+     "close_odds": "-112",
+     "clv_prob_pp": 3.33
     }
    ],
    "summary": {
     "picks": 11,
-    "w": 0,
-    "l": 0,
+    "w": 1,
+    "l": 5,
     "p": 0,
-    "pending": 11,
-    "net_units": 0,
-    "risked_units": 0,
-    "roi": null
+    "pending": 5,
+    "net_units": -6.161,
+    "risked_units": 9.0,
+    "roi": -68.46
    }
   }
  }

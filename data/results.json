@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2026-12-31T19:45:13.366646+00:00",
+ "generatedAtUtc": "2027-01-01T00:59:39.154193+00:00",
  "results": {
   "2026-12-30|nba|tyrese maxey|PTS": {
    "date": "2026-12-30",
@@ -71,6 +71,60 @@
    "norm_player": "collin gillespie",
    "market": "REB",
    "actual": 2.0,
+   "dnp": false
+  },
+  "2026-12-31|nba|ryan kalkbrenner|REB": {
+   "date": "2026-12-31",
+   "sport": "nba",
+   "player": "Ryan Kalkbrenner",
+   "norm_player": "ryan kalkbrenner",
+   "market": "REB",
+   "actual": 2.0,
+   "dnp": false
+  },
+  "2026-12-31|nba|stephon castle|AST": {
+   "date": "2026-12-31",
+   "sport": "nba",
+   "player": "Stephon Castle",
+   "norm_player": "stephon castle",
+   "market": "AST",
+   "actual": 14.0,
+   "dnp": false
+  },
+  "2026-12-31|nba|dyson daniels|AST": {
+   "date": "2026-12-31",
+   "sport": "nba",
+   "player": "Dyson Daniels",
+   "norm_player": "dyson daniels",
+   "market": "AST",
+   "actual": 4.0,
+   "dnp": false
+  },
+  "2026-12-31|nba|trey lyles|REB": {
+   "date": "2026-12-31",
+   "sport": "nba",
+   "player": "Trey Lyles",
+   "norm_player": "trey lyles",
+   "market": "REB",
+   "actual": 3.0,
+   "dnp": false
+  },
+  "2026-12-31|nba|evan mobley|REB": {
+   "date": "2026-12-31",
+   "sport": "nba",
+   "player": "Evan Mobley",
+   "norm_player": "evan mobley",
+   "market": "REB",
+   "actual": 10.0,
+   "dnp": false
+  },
+  "2026-12-31|nba|brook lopez|PTS": {
+   "date": "2026-12-31",
+   "sport": "nba",
+   "player": "Brook Lopez",
+   "norm_player": "brook lopez",
+   "market": "PTS",
+   "actual": 9.0,
    "dnp": false
   }
  }

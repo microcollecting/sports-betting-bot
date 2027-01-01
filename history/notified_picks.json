@@ -13,8 +13,8 @@
     },
     "2026-12-31|Bennett Stirtz|REB|OVER": {
       "date": "2026-12-31",
-      "drop_notified": false,
-      "dropped": false,
+      "drop_notified": true,
+      "dropped": true,
       "line": 2.5,
       "market": "REB",
       "notified": true,
@@ -23,8 +23,8 @@
     },
     "2026-12-31|Brook Lopez|PTS|OVER": {
       "date": "2026-12-31",
-      "drop_notified": false,
-      "dropped": false,
+      "drop_notified": true,
+      "dropped": true,
       "line": 10.5,
       "market": "PTS",
       "notified": true,
@@ -63,8 +63,8 @@
     },
     "2026-12-31|Sandro Mamukelashvili|REB|UNDER": {
       "date": "2026-12-31",
-      "drop_notified": false,
-      "dropped": false,
+      "drop_notified": true,
+      "dropped": true,
       "line": 4.5,
       "market": "REB",
       "notified": true,
