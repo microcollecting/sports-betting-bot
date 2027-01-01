@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2027-01-01T21:17:28.453291+00:00",
+ "generatedAtUtc": "2027-01-01T21:33:11.146013+00:00",
  "dates": [
   "2026-12-30",
   "2026-12-31",
@@ -877,9 +877,9 @@
      "actual": "",
      "result": "",
      "net_units": "",
-     "close_line": "",
-     "close_odds": "",
-     "clv_prob_pp": null
+     "close_line": "4.5",
+     "close_odds": "155",
+     "clv_prob_pp": -16.34
     },
     {
      "bet_id": "2027-01-01|nba|keyonte george|AST|OVER",
@@ -1004,11 +1004,11 @@
      "line": 10.5,
      "open_odds": -110,
      "units": 1.5,
-     "model_prob": "56.90",
-     "edge_prob": "4.52",
+     "model_prob": "56.67",
+     "edge_prob": "4.29",
      "catalyst": "1",
      "catalyst_text": "74 vacated team min \u00b7 Out: Baba Miller (Out, 22m), Darius Garland (Out, 27m)",
-     "min_odds": "-112",
+     "min_odds": "-111",
      "first_shown_utc": "2027-01-01T21:17:26.745942+00:00",
      "entries": 1,
      "lines_seen": [
@@ -1022,14 +1022,49 @@
      "close_line": "",
      "close_odds": "",
      "clv_prob_pp": null
+    },
+    {
+     "bet_id": "2027-01-01|nba|naji marshall|AST|UNDER",
+     "date": "2027-01-01",
+     "sport": "nba",
+     "player": "Naji Marshall",
+     "norm_player": "naji marshall",
+     "team": "DAL",
+     "opp": "HOU",
+     "matchup": "DAL @ HOU",
+     "start_utc": "2027-01-02T01:30:00.000Z",
+     "market": "AST",
+     "side": "UNDER",
+     "book": "bet365",
+     "line": 4.5,
+     "open_odds": -125,
+     "units": 2.0,
+     "model_prob": "67.99",
+     "edge_prob": "12.43",
+     "catalyst": "0",
+     "catalyst_text": "",
+     "min_odds": "-125",
+     "first_shown_utc": "2027-01-01T21:33:09.245169+00:00",
+     "entries": 1,
+     "lines_seen": [
+      "4.5"
+     ],
+     "pulled_status": "",
+     "pulled_reasons": [],
+     "actual": "",
+     "result": "",
+     "net_units": "",
+     "close_line": "",
+     "close_odds": "",
+     "clv_prob_pp": null
     }
    ],
    "summary": {
-    "picks": 8,
+    "picks": 9,
     "w": 0,
     "l": 0,
     "p": 0,
-    "pending": 8,
+    "pending": 9,
     "net_units": 0,
     "risked_units": 0,
     "roi": null

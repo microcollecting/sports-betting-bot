@@ -41,10 +41,20 @@
       "player": "Keyonte George",
       "side": "OVER"
     },
-    "2027-01-01|Naji Marshall|PTS|UNDER": {
+    "2027-01-01|Naji Marshall|AST|UNDER": {
       "date": "2027-01-01",
       "drop_notified": false,
       "dropped": false,
+      "line": 4.5,
+      "market": "AST",
+      "notified": true,
+      "player": "Naji Marshall",
+      "side": "UNDER"
+    },
+    "2027-01-01|Naji Marshall|PTS|UNDER": {
+      "date": "2027-01-01",
+      "drop_notified": true,
+      "dropped": true,
       "line": 15.5,
       "market": "PTS",
       "notified": true,
