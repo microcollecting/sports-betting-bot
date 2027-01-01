@@ -199,16 +199,6 @@
     return en.join(', ');
   }
 
-  // --- Placed bets (sbb_props_placed) ---
-  function getPlacedMap() { return lsGet(LS_PLACED, {}) || {}; }
-  function setBetPlaced(betKey, val) {
-    const m = getPlacedMap();
-    if (val) m[betKey] = true;
-    else delete m[betKey];
-    lsSet(LS_PLACED, m);
-  }
-  function clearPlaced() { lsSet(LS_PLACED, {}); }
-
   // --- Permanent Clear History (sbb_props_track_cleared, no undo) ---
   function isTrackCleared() {
     try { return global.localStorage.getItem(LS_CLEARED) === '1'; } catch (_) { return false; }
@@ -512,7 +502,7 @@
   function renderPickCard(p, uVal) {
     const c = p.cand;
     const o = p.offer;
-    const placed = !!MB.find(placedId(c.game_date_et || todayEtIso(), c.sport, c.norm_player, c.market, o.side, o.book));
+    const placed = !!MB.find(placedId(c.game_date_et || (propsData && propsData.dateEt) || todayEtIso(), c.sport, c.norm_player, c.market, o.side, o.book));
     const spEmoji = c.sport === 'nba' ? '🏀' : '🏒';
     const spLabel = c.sport.toUpperCase();
     const hasCat = !!o.has_catalyst;
@@ -558,7 +548,7 @@
           (hasCat ? '<span class="catalyst-pill">🔥 Catalyst (1.25×)</span>' : '') +
           (o.soft_line ? '<span class="soft-line-pill" title="' + esc(softLineDetail(o)) + '">Soft line, may move fast</span>' : '') +
         '</div>' +
-        placedControls({ date: c.game_date_et || todayEtIso(), sport: c.sport, player: c.player, norm: c.norm_player, matchup: c.matchup,
+        placedControls({ date: c.game_date_et || (propsData && propsData.dateEt) || todayEtIso(), start_utc: c.start_utc, sport: c.sport, player: c.player, norm: c.norm_player, matchup: c.matchup,
           market: c.market, side: o.side, book: o.book, line: o.line, odds: o.odds, stake: offerStakePct(o), source: 'top5' }) +
       '</div>' +
       '<div class="pick-row">' +
@@ -699,6 +689,7 @@
   }, true);
 
   function renderView() {
+    migratePlacedBets();
     updateGlobalControls();
     const main = document.getElementById('mainView');
     if (!main) return;
@@ -715,7 +706,7 @@
     const catCount = picks.filter((p) => p.offer.has_catalyst).length;
     const avgEdge = picks.length ? (picks.reduce((s, p) => s + p.offer.edge_prob, 0) / picks.length) : 0;
     const avgEv = picks.length ? (picks.reduce((s, p) => s + p.offer.ev_pct, 0) / picks.length) : 0;
-    const placedCount = picks.filter((p) => MB.find(placedId(p.cand.game_date_et || todayEtIso(), p.cand.sport, p.cand.norm_player, p.cand.market, p.offer.side, p.offer.book))).length;
+    const placedCount = picks.filter((p) => MB.find(placedId(p.cand.game_date_et || (propsData && propsData.dateEt) || todayEtIso(), p.cand.sport, p.cand.norm_player, p.cand.market, p.offer.side, p.offer.book))).length;
     const updatedStr = propsData ? fmtClockEt(propsData.generatedAtUtc) : '';
     const dateEt = (propsData && propsData.dateEt) || todayEtIso();
 
@@ -807,6 +798,7 @@
       bindMyBets(main);
       return;
     }
+    const retainedPlacedHtml = renderRetainedPlaced(picks);
     const earlierHtml = renderEarlier(picks, enabledBooks);
     // Preserve expanded comparisons across automatic price updates.
     const detailKeys = [];
@@ -827,7 +819,10 @@
           '</div>' +
         '</div>' +
         '<div class="summary">' +
-          '<div class="stat"><div class="lbl">Qualifying Bets</div><div class="val">' + picks.length + ' / 5</div><div class="sub">' + placedCount + ' marked placed</div></div>' +
+          '<div class="stat"><div class="lbl">Qualifying Bets</div><div class="val">' + picks.length + ' / 5</div><div class="sub">' + placedCount + ' marked placed' +
+          (MB.load().filter(b => b && b.date === todayEtIso() && !picks.some(p => pickIdentity(p) === MB.betId(b))).length
+            ? ' · ' + MB.load().filter(b => b && b.date === todayEtIso() && !picks.some(p => pickIdentity(p) === MB.betId(b))).length + ' more placed but no longer in Top 5' : '') +
+          '</div></div>' +
           '<div class="stat"><div class="lbl">Catalyst-Backed</div><div class="val">' + catCount + '</div><div class="sub">Injury / starter / PP1</div></div>' +
           '<div class="stat"><div class="lbl">Total Risk</div><div class="val">' + picks.reduce((s, p) => s + offerStakePct(p.offer), 0).toFixed(1) + '% BR</div><div class="sub">' + (hasBankroll() ? money(picks.reduce((s, p) => s + offerStakePct(p.offer) * uVal, 0)) : picks.reduce((s, p) => s + offerStakePct(p.offer), 0).toFixed(1)) + (hasBankroll() ? ' total stake' : 'u total · set bankroll for $') + '</div></div>' +
           '<div class="stat"><div class="lbl">Avg Edge / EV</div><div class="val ' + (picks.length ? signClass(avgEdge) : '') + '">' + (picks.length ? fmtSignedPct(avgEdge) : '—') + '</div><div class="sub">' + (picks.length ? (fmtSignedPct(avgEv) + ' avg EV') : 'No plays') + '</div></div>' +
@@ -835,6 +830,7 @@
         '</div>' +
         noticesHtml +
         cardsHtml +
+        retainedPlacedHtml +
         earlierHtml +
         '<p class="footnote">Ohio regulatory note: NCAAB player props are excluded (banned in Ohio since March 2024; not offered on bet365 Ohio). Focus is NBA &amp; NHL player props.</p>' +
       '</section>' +
@@ -876,18 +872,11 @@
     bindMyBets(main);
 
     // Bind events
-    main.querySelectorAll('[data-placed-key]').forEach((cb) => {
-      cb.addEventListener('change', () => {
-        setBetPlaced(cb.getAttribute('data-placed-key'), cb.checked);
-        renderAll();
-      });
-    });
-
     const expTop5 = document.getElementById('exportTop5Btn');
     if (expTop5) expTop5.addEventListener('click', () => exportTop5Xlsx(picks));
 
     const clrPlaced = document.getElementById('clearPlacedBtn');
-    if (clrPlaced) clrPlaced.addEventListener('click', () => { clearPlaced(); renderAll(); });
+    if (clrPlaced) clrPlaced.addEventListener('click', clearAllPlacedWithConfirm);
 
     const expTrack = document.getElementById('exportTrackBtn');
     if (expTrack) expTrack.addEventListener('click', () => exportTrackXlsx(tr));
@@ -987,7 +976,10 @@
     if (!global.SBBLive || !snapshotData || snapshotData.dateEt !== todayEtIso()) return '';
     const live = liveState.status === 'live' && liveState.result;
     const rows = [];
+    const savedPlaced = MB.load();
     for (const e of mergedHistory()) {
+      // Placed picks outside Top 5 are shown in their own section, independent of history.
+      if (savedPlaced.some(b => b && b.player && MB.betId(b) === MB.betId(e))) continue;
       // Earlier picks stay visible regardless of the book filter.
       const inTop = picks.some(p =>
         p.cand.sport === e.sport && p.cand.norm_player === e.norm_player &&
@@ -1026,7 +1018,7 @@
         '<div class="earlier-player"><strong>' + esc(e.player) + '</strong> <span>' + esc(e.sport.toUpperCase()) + ' · ' + esc(e.matchup) + '</span></div>' +
         '<div class="earlier-notbet">Not a bet now</div>' +
         placedControls({ date: e.date, sport: e.sport, player: e.player, norm: e.norm_player || MB.normName(e.player), matchup: e.matchup,
-          market: e.market, side: e.side, book: e.book, line: (cur && cur.line != null && reason !== 'pulled') ? cur.line : e.line,
+          start_utc: e.start_utc, market: e.market, side: e.side, book: e.book, line: (cur && cur.line != null && reason !== 'pulled') ? cur.line : e.line,
           odds: (cur && cur.odds != null && reason !== 'pulled') ? cur.odds : e.open_odds, stake: 1, source: 'earlier' }) +
         '<div class="earlier-grid">' +
           '<div><div class="earlier-label">Original</div><div class="earlier-original">' + esc(e.side + ' ' + e.line + ' ' + e.market + ' · ' + e.book + ' ') + '<s>' + esc(fmtOdds(e.open_odds)) + '</s></div></div>' +
@@ -1241,29 +1233,193 @@
       p.sport === b.sport && (p.norm_player || MB.normName(p.player)) === n && p.market === b.market && p.side === b.side) || null;
   }
 
+  function clearAllPlacedWithConfirm() {
+    if (global.confirm('Permanently clear all placed bets and all of My Bets on this browser, across all days? This cannot be undone and there is no restore option.')) {
+      if (MB.clearAll()) myBetsMsg = 'Placed bets and My Bets cleared.';
+      else myBetsMsg = 'Could not clear placed bets in this browser.';
+      editingBetId = null;
+      renderAll();
+    }
+  }
+
+  function migratePlacedBets() {
+    const legacy = lsGet(LS_PLACED, {});
+    const hasLegacy = legacy && typeof legacy === 'object' && Object.keys(legacy).length > 0;
+    const pending = MB.load().some(b => b && b.legacy_details_missing);
+    if (!hasLegacy && !pending) return;
+
+    const sources = [];
+    const addHistory = e => {
+      if (!e || !e.player) return;
+      sources.push({
+        date: e.date, sport: e.sport, player: e.player, norm_player: e.norm_player || MB.normName(e.player),
+        market: e.market, side: e.side, book: e.book || '', matchup: e.matchup || '',
+        start_utc: e.start_utc || '', line: e.line, odds: e.open_odds != null ? e.open_odds : e.odds
+      });
+    };
+    // First-shown records are the best available reconstruction of a legacy boolean mark.
+    if (picksHistory && picksHistory.days) {
+      Object.values(picksHistory.days).forEach(d => ((d && d.picks) || []).forEach(addHistory));
+    }
+    ((snapshotData && snapshotData.todayHistory) || []).forEach(addHistory);
+    const seen = lsGet(LS_SEEN, null);
+    if (seen && Array.isArray(seen.items)) seen.items.forEach(addHistory);
+    for (const data of [snapshotData, propsData]) {
+      if (!data) continue;
+      for (const c of (data.candidates || []).concat(data.picks || [])) {
+        const offers = Object.values(c.books || {});
+        if (c.active_offer) offers.unshift(c.active_offer);
+        offers.sort((a, b) =>
+          (Number(!!b.qualifies) - Number(!!a.qualifies)) ||
+          (Number(isPrimaryBook(b.book)) - Number(isPrimaryBook(a.book))));
+        for (const o of offers) {
+          sources.push({
+            date: c.game_date_et || data.dateEt, sport: c.sport, player: c.player,
+            norm_player: c.norm_player || MB.normName(c.player), market: c.market,
+            side: o.side, book: o.book, matchup: c.matchup || '', start_utc: c.start_utc || '',
+            line: o.line, odds: o.odds
+          });
+        }
+      }
+    }
+    MB.migrate(sources);
+  }
+
+  function betIdentity(b) { return MB.betId(b); }
+  function pickIdentity(p) {
+    const c = p.cand, o = p.offer;
+    return MB.betId({ date: c.game_date_et || (propsData && propsData.dateEt) || todayEtIso(),
+      sport: c.sport, player: c.player, norm_player: c.norm_player, market: c.market, side: o.side });
+  }
+
+  function placedBetStatus(b) {
+    const today = todayEtIso();
+    const hp = historyPickFor(b);
+    const h = b.date === today ? mergedHistory().find(e => MB.betId({
+      date: e.date, sport: e.sport, player: e.player, norm_player: e.norm_player, market: e.market, side: e.side
+    }) === betIdentity(b)) : null;
+    const data = propsData || snapshotData || {};
+    const c = (data.candidates || []).find(x =>
+      (x.game_date_et || data.dateEt) === b.date &&
+      String(x.sport || '').toLowerCase() === String(b.sport || '').toLowerCase() &&
+      MB.normName(x.player) === MB.normName(b.player) && x.market === b.market);
+    const allOffers = c ? Object.values(c.books || {}) : [];
+    const sameSide = allOffers.filter(o => o.side === b.side);
+    let current = sameSide.find(o => o.book === b.book) || sameSide[0] || null;
+    const start = b.start_utc || (h && h.start_utc) || (hp && hp.start_utc) || (c && c.start_utc) || '';
+    const e = {
+      date: b.date, sport: b.sport, player: b.player, norm_player: b.norm_player || MB.normName(b.player),
+      matchup: b.matchup || '', market: b.market, side: b.side, book: b.book || 'bet365',
+      line: b.shown_line != null ? b.shown_line : b.line,
+      open_odds: b.shown_odds != null ? b.shown_odds : b.odds,
+      start_utc: start, result: ''
+    };
+    let info = null;
+    if (b.date === today && global.SBBLive) {
+      if (liveState.status === 'live' && liveState.result && liveState.result.evaluateEarlier) {
+        info = liveState.result.evaluateEarlier(e);
+      } else if (current) {
+        info = global.SBBLive.classify(e, current, global.SBBLive.started(start, '', new Date()));
+      } else if (h) {
+        info = global.SBBLive.classify(Object.assign({}, e, { result: h.result, pulled_reason: h.pulled_reason }),
+          h.snapshot_current, !!h.snapshot_started || global.SBBLive.started(start, '', new Date()));
+      }
+    }
+    if (info && info.current) current = info.current;
+    let reason;
+    if (b.date !== today) reason = 'previous day';
+    else if (info && info.reason) reason = info.reason;
+    else if (global.SBBLive && global.SBBLive.started(start, '', new Date())) reason = 'game started';
+    else if (current && b.shown_line != null && Number(current.line) !== Number(b.shown_line)) reason = 'line moved';
+    else if (!current) reason = 'pulled';
+    else reason = 'no longer in the displayed Top 5';
+    return { reason, current: info && info.started ? null : current };
+  }
+
+  function renderRetainedPlaced(picks, pastDate) {
+    const all = MB.load().filter(b => b && b.date && b.player);
+    const visible = new Set(picks.map(pickIdentity));
+    const today = pastDate || todayEtIso();
+    const retained = all.filter(b => {
+      if (visible.has(betIdentity(b))) return false;
+      if (b.date === today) return true;
+      if (pastDate) return false;
+      // Keep unresolved bets visible after the daily slate rolls over.
+      return b.date < today && MB.grade(b, resultsData || {}).result === 'pending';
+    }).sort((a, b) => String(b.date).localeCompare(String(a.date)));
+
+    const summary = all.length
+      ? '<p class="meta-line placed-summary"><a href="#myBets" data-my-bets-link>View all ' + all.length +
+        (all.length === 1 ? ' placed bet' : ' placed bets') + ' in My Bets</a></p>'
+      : '';
+    if (!retained.length) return summary;
+    const cards = retained.map(b => {
+      const st = placedBetStatus(b);
+      const line = b.line == null ? '—' : b.line;
+      const cur = st.current;
+      return '<article class="card placed retained-placed">' +
+        '<div class="earlier-head"><span class="earlier-tag">PLACED</span>' +
+          '<strong class="earlier-reason">' + esc(st.reason) + '</strong>' +
+          '<span class="muted">' + esc(b.date) + '</span></div>' +
+        '<div class="earlier-player"><strong>' + esc(b.player) + '</strong> <span>' +
+          esc(String(b.sport || '').toUpperCase()) + (b.matchup ? ' · ' + esc(b.matchup) : '') + '</span></div>' +
+        '<div class="retained-placed-detail">Your placed bet: ' + esc(b.side + ' ' + line + ' ' + b.market) +
+          ' · ' + (b.odds == null ? '—' : esc(fmtOdds(b.odds))) + ' · ' + esc(b.book || 'book not recorded') +
+          '. It remains recorded at your placed line and odds.</div>' +
+        (b.date === todayEtIso() ? '<div class="muted mb-small">Current: ' +
+          (cur ? esc(b.side + ' ' + cur.line + ' ' + b.market + ' · ' + fmtOdds(cur.odds) + (cur.book ? ' · ' + cur.book : '')) : 'no longer posted or game started') +
+          '</div>' : '') +
+        placedControls({ date: b.date, sport: b.sport, player: b.player, norm: b.norm_player || MB.normName(b.player),
+          matchup: b.matchup, market: b.market, side: b.side, book: b.book,
+          line: b.line, odds: b.odds, stake: b.stake_units, source: b.source || 'top5',
+          start_utc: b.start_utc, storedId: b.id }) +
+      '</article>';
+    }).join('');
+    return '<section class="earlier-section retained-placed-section" aria-label="Placed bets no longer in Top 5">' +
+      '<h2>Placed bets — no longer in Top 5</h2>' +
+      '<p class="earlier-intro">These bets are still marked Placed. Pulling or moving a pick does not cancel a bet you already placed.</p>' +
+      '<div class="earlier-list">' + cards + '</div>' + summary + '</section>';
+  }
+
   function placedId(date, sport, norm, market, side, book) {
-    return [date, sport, norm, market, side, book || ''].join('|');
+    return MB.betId({ date, sport, player: norm, norm_player: norm, market, side });
   }
 
   function placedControls(info) {
-    const id = placedId(info.date, info.sport, info.norm, info.market, info.side, info.book);
-    const b = MB.find(id);
+    const key = MB.betId({ date: info.date, sport: info.sport, player: info.player || info.norm,
+      norm_player: info.norm, market: info.market, side: info.side });
+    const b = info.storedId
+      ? (MB.load().find(x => x && x.id === info.storedId) || null)
+      : MB.find(key, info.book || '');
+    const id = b ? b.id : key;
     const attrs = ' data-mb-id="' + esc(id) + '" data-date="' + esc(info.date) + '" data-sport="' + esc(info.sport) +
       '" data-player="' + esc(info.player) + '" data-norm="' + esc(info.norm) + '" data-matchup="' + esc(info.matchup || '') +
       '" data-market="' + esc(info.market) + '" data-side="' + esc(info.side) + '" data-book="' + esc(info.book || '') +
       '" data-line="' + esc(info.line) + '" data-odds="' + esc(info.odds) + '" data-stake="' + esc(info.stake) +
-      '" data-source="' + esc(info.source) + '"';
+      '" data-source="' + esc(info.source) + '" data-start="' + esc(info.start_utc || '') + '"';
     let html = '<div class="mb-placed"' + attrs + '>' +
       '<label class="placed-box"><input type="checkbox" data-mb-toggle="' + esc(id) + '"' + (b ? ' checked' : '') + '> Placed</label>';
     if (b) {
       html += '<div class="mb-fields">' +
-        '<label>My line<input type="number" step="0.5" inputmode="decimal" data-mb-field="line" value="' + esc(b.line) + '"></label>' +
-        '<label>My odds<input type="number" step="1" inputmode="numeric" data-mb-field="odds" value="' + esc(b.odds) + '"></label>' +
+        '<label>My line<input type="number" step="0.5" inputmode="decimal" data-mb-field="line" value="' + esc(b.line == null ? '' : b.line) + '"></label>' +
+        '<label>My odds<input type="number" step="1" inputmode="numeric" data-mb-field="odds" value="' + esc(b.odds == null ? '' : b.odds) + '"></label>' +
         '<label>Stake (u)<input type="number" step="0.1" min="0" inputmode="decimal" data-mb-field="stake_units" value="' + esc(b.stake_units) + '"></label>' +
         '<span class="mb-saved muted">Saved in My Bets</span>' +
       '</div>';
+      if (!info.storedId) {
+        const notes = [];
+        if (b.book && info.book && String(b.book).toLowerCase() !== String(info.book).toLowerCase()) notes.push('Placed at ' + b.book);
+        if (b.shown_line != null && info.line != null && Number(b.shown_line) !== Number(info.line)) notes.push('Line moved from ' + b.shown_line + ' to ' + info.line);
+        else if (b.shown_odds != null && info.odds != null && Number(b.shown_odds) !== Number(info.odds)) notes.push('Odds moved from ' + fmtOdds(b.shown_odds) + ' to ' + fmtOdds(info.odds));
+        if (notes.length) html += '<div class="muted mb-small">' + esc(notes.join(' · ')) + '. Your placed bet keeps its saved line and odds unless you edit it.</div>';
+      }
     }
     return html + '</div>';
+  }
+
+  function placedStorageError() {
+    myBetsMsg = 'This browser could not save your placed-bet change. Check that browser storage is available.';
+    global.alert(myBetsMsg);
   }
 
   function bindPlacedControls(root) {
@@ -1271,19 +1427,22 @@
       cb.addEventListener('change', () => {
         const box = cb.closest('.mb-placed');
         const id = cb.getAttribute('data-mb-toggle');
+        let saved = true;
         if (!cb.checked) {
-          MB.remove(id);
+          saved = MB.remove(id);
         } else {
           const d = box.dataset;
           const stake = hasBankroll() ? Number(d.stake) || 1 : 1;
-          MB.place({
+          const rec = MB.place({
             date: d.date, sport: d.sport, player: d.player, norm_player: d.norm, matchup: d.matchup,
-            market: d.market, side: d.side, book: d.book,
+            market: d.market, side: d.side, book: d.book, start_utc: d.start,
             shown_line: Number(d.line), shown_odds: Number(d.odds),
             line: Number(d.line), odds: Number(d.odds), stake_units: stake,
             unit_dollars: unitDollarValue(), source: d.source
           });
+          saved = !rec.saveFailed;
         }
+        if (!saved) placedStorageError();
         renderAll();
       });
     });
@@ -1293,12 +1452,12 @@
         const id = box.getAttribute('data-mb-id');
         const f = inp.getAttribute('data-mb-field');
         const v = Number(inp.value);
-        if (!Number.isFinite(v) || (f === 'odds' && Math.abs(v) < 100) || (f === 'stake_units' && v < 0)) {
+        if (inp.value === '' || !Number.isFinite(v) || (f === 'odds' && Math.abs(v) < 100) || (f === 'stake_units' && v < 0)) {
           myBetsMsg = 'Enter a valid ' + (f === 'stake_units' ? 'stake' : f) + '.';
           renderAll();
           return;
         }
-        MB.update(id, { [f]: v });
+        if (!MB.update(id, { [f]: v })) placedStorageError();
         renderAll();
       });
     });
@@ -1433,13 +1592,7 @@
   function bindMyBets(root) {
     const on = (id, ev, fn) => { const el = document.getElementById(id); if (el) el.addEventListener(ev, fn); };
     on('mbExportXlsx', 'click', exportMyBetsXlsx);
-    on('mbClear', 'click', () => {
-      if (global.confirm('Permanently clear all of My Bets on this browser? This cannot be undone and there is no restore option.')) {
-        MB.clearAll();
-        myBetsMsg = 'My Bets cleared.';
-        renderAll();
-      }
-    });
+    on('mbClear', 'click', clearAllPlacedWithConfirm);
     on('mbImport', 'change', async (e) => {
       const f = e.target.files && e.target.files[0];
       if (!f) return;
@@ -1515,7 +1668,7 @@
     const day = picksHistory && picksHistory.days && picksHistory.days[date];
     const nav = renderDayNav();
     if (!day) {
-      return nav + '<section class="panel"><h1>📅 ' + esc(date) + '</h1><div class="empty-state">No logged picks for this day.</div></section>' + renderMyBets();
+      return nav + '<section class="panel"><h1>📅 ' + esc(date) + '</h1><div class="empty-state">No logged picks for this day.</div>' + renderRetainedPlaced([], date) + '</section>' + renderMyBets();
     }
     const picks = day.picks || [];
     const s = day.summary || {};
@@ -1548,6 +1701,10 @@
         '<div class="stat"><div class="lbl">ROI</div><div class="val ' + signClass(s.roi) + '">' + (s.roi == null ? '—' : fmtSignedPct(s.roi)) + '</div></div>' +
       '</div>' +
       '<div class="cards past-cards">' + cards + '</div>' +
+      renderRetainedPlaced(picks.map(p => ({
+        cand: { game_date_et: p.date, sport: p.sport, player: p.player, norm_player: p.norm_player, market: p.market },
+        offer: { side: p.side }
+      })), date) +
     '</section>' + renderMyBets();
   }
 
@@ -1584,6 +1741,9 @@
     global.setInterval(() => {
       if (!document.hidden) reloadPublishedData();
     }, 2 * 60 * 1000);
+    global.addEventListener('storage', (event) => {
+      if (propsData && (event.key === null || event.key === MB.KEY || event.key === LS_PLACED)) renderAll();
+    });
     document.addEventListener('visibilitychange', () => {
       if (!document.hidden) reloadPublishedData();
     });

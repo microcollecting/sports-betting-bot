@@ -759,3 +759,14 @@ td.pos, td.neg { font-weight: 600; }
 @media (min-width: 981px) and (max-width: 1180px) {
   .recent-table td:nth-child(3) > .muted { display: block; font-size: .76rem; }
 }
+
+/* Retained placed bets */
+.retained-placed { min-width: 0; padding: 16px; overflow-wrap: anywhere; }
+.retained-placed .mb-placed { margin-top: 12px; }
+.placed-summary { margin-top: 12px; }
+.placed-summary a { color: #86efac; text-decoration: underline; }
+.retained-placed-detail { margin: 6px 0; font-size: .88rem; line-height: 1.45; color: #cbd5e1; }
+.earlier-list.earlier-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 900px) {
+  .earlier-list.earlier-list { grid-template-columns: minmax(0, 1fr); }
+}
