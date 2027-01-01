@@ -5,6 +5,8 @@ on:
     # Off-peak 15-minute schedule (GitHub Actions throttles/drops */5 crons).
     # Cron is UTC; the guard keeps runs inside 7:00 AM–midnight America/New_York across EST and EDT.
     - cron: "7,22,37,52 * * * *"
+    # Second set of off-peak minutes: GitHub often delays or drops individual schedule events.
+    - cron: "2,17,32,47 * * * *"
   workflow_dispatch:
   push:
     branches: [main]
@@ -13,17 +15,19 @@ on:
       - "history/**"
       - "research_data/**"
 
-concurrency:
-  group: sbb-pipeline
-  cancel-in-progress: false
-
 permissions:
   contents: write
+  actions: write
 
 jobs:
   refresh:
     runs-on: ubuntu-latest
     timeout-minutes: 25
+    concurrency:
+      group: sbb-pipeline
+      cancel-in-progress: false
+    outputs:
+      ran: ${{ steps.guard.outputs.run }}
     steps:
       - name: DST guard (7:00 AM to midnight ET)
         id: guard
@@ -85,3 +89,53 @@ jobs:
         env:
           CHANGED: ${{ steps.pipeline.outputs.changed }}
         run: bash scripts/commit_state.sh
+
+  keepalive:
+    needs: refresh
+    if: needs.refresh.outputs.ran == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 22
+    concurrency:
+      group: sbb-refresh-keepalive
+      cancel-in-progress: true
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Wait, then dispatch Refresh picks inside the ET window
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          in_refresh_window() {
+            hour=$((10#$(TZ=America/New_York date +%H)))
+            echo "Current America/New_York hour: ${hour}"
+            (( hour >= 7 ))
+          }
+
+          if ! in_refresh_window; then
+            echo "Outside 7:00 AM–midnight ET; not scheduling a keepalive dispatch."
+            exit 0
+          fi
+
+          echo "Waiting 15 minutes before keepalive dispatch of Refresh picks..."
+          sleep 900
+
+          if ! in_refresh_window; then
+            echo "Refresh window ended while waiting; not dispatching."
+            exit 0
+          fi
+
+          parent_created=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" --jq .created_at)
+          newer_count=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/refresh.yml/runs?per_page=20" \
+            --jq --arg created "$parent_created" --arg id "$GITHUB_RUN_ID" \
+            '[.workflow_runs[] | select((.id|tostring) != $id) | select(.created_at > $created)] | length')
+
+          if (( newer_count > 0 )); then
+            echo "A newer Refresh picks run already started (${newer_count}); skipping keepalive dispatch."
+            exit 0
+          fi
+
+          echo "Dispatching Refresh picks via workflow_dispatch."
+          gh workflow run refresh.yml --ref "${GITHUB_REF_NAME:-main}"

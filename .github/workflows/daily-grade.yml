@@ -5,6 +5,7 @@ on:
     # Off-peak morning grading window covering 4:00–6:59 AM ET across EST and EDT.
     # Grading is idempotent, so a wider window survives GitHub Actions cron delays.
     - cron: "17 8,9,10 * * *"
+    - cron: "41 8,9,10 * * *"
   workflow_dispatch:
     inputs:
       force:
@@ -12,17 +13,19 @@ on:
         type: boolean
         default: true
 
-concurrency:
-  group: sbb-pipeline
-  cancel-in-progress: false
-
 permissions:
   contents: write
+  actions: write
 
 jobs:
   grade:
     runs-on: ubuntu-latest
     timeout-minutes: 30
+    concurrency:
+      group: sbb-pipeline
+      cancel-in-progress: false
+    outputs:
+      ran: ${{ steps.guard.outputs.run }}
     steps:
       - name: DST guard (4:00–6:59 AM ET)
         id: guard
@@ -84,3 +87,17 @@ jobs:
         env:
           CHANGED: ${{ steps.pipeline.outputs.changed }}
         run: bash scripts/commit_state.sh
+
+      - name: Kick off daytime Refresh picks
+        if: steps.guard.outputs.run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          hour=$((10#$(TZ=America/New_York date +%H)))
+          echo "Current America/New_York hour: ${hour}"
+          if (( hour >= 7 )); then
+            echo "Dispatching Refresh picks so the daytime keepalive chain can start."
+            gh workflow run refresh.yml --ref "${GITHUB_REF_NAME:-main}"
+          else
+            echo "Before 7:00 AM ET; Refresh picks will start from its own schedule or keepalive."
+          fi

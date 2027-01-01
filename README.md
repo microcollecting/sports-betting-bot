@@ -29,10 +29,10 @@ The Top 5 pipeline runs on GitHub Actions and pushes the static Space at [therea
 
 | Workflow | File | Cron (UTC) | ET equivalent |
 | --- | --- | --- | --- |
-| Daily grading | `.github/workflows/daily-grade.yml` | `0 8,9 * * *` | 4:00 AM ET (08:00 UTC in EDT, 09:00 UTC in EST) |
-| Refresh picks | `.github/workflows/refresh.yml` | `*/5 * * * *` | Every 5 minutes from 8:00 AM to midnight ET |
+| Daily grading | `.github/workflows/daily-grade.yml` | `17,41 8,9,10 * * *` | 4:00–6:59 AM ET window |
+| Refresh picks | `.github/workflows/refresh.yml` | `2,7,17,22,32,37,47,52 * * * *` | About every 15 minutes from 7:00 AM to midnight ET |
 
-Each refresh run grades if needed, rebuilds today's Top 5, then captures closing lines without grading a second time. Hugging Face is updated and state is committed back to this repo only when JSON outputs change (timestamps ignored) or ledger/game-log/notification state changes. Both workflows share the `sbb-pipeline` concurrency group with `cancel-in-progress: false`, so overlapping runs queue.
+Each refresh run grades if needed, rebuilds today's Top 5, then captures closing lines without grading a second time. Hugging Face is updated and state is committed back to this repo only when JSON outputs change (timestamps ignored) or ledger/game-log/notification state changes. Refresh and grading jobs share the `sbb-pipeline` concurrency group with `cancel-in-progress: false`, so overlapping pipeline runs queue. GitHub scheduled events are often delayed or dropped, so a successful refresh waits 15 minutes and then dispatches **Refresh picks** again while the ET window is open, unless a newer refresh already started. Daily grading also dispatches **Refresh picks** after 7:00 AM ET so the daytime chain can start.
 
 Manual runs: GitHub → Actions → choose **Daily grading** or **Refresh picks** → **Run workflow**. Manual runs skip the ET hour guard. A push to `main` that changes code also starts **Refresh picks**.
 
