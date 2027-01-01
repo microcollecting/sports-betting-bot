@@ -1,10 +1,20 @@
 {
   "date": "2027-01-01",
   "notified": {
-    "2027-01-01|Carter Bryant|REB|UNDER": {
+    "2027-01-01|Brook Lopez|PTS|OVER": {
       "date": "2027-01-01",
       "drop_notified": false,
       "dropped": false,
+      "line": 10.5,
+      "market": "PTS",
+      "notified": true,
+      "player": "Brook Lopez",
+      "side": "OVER"
+    },
+    "2027-01-01|Carter Bryant|REB|UNDER": {
+      "date": "2027-01-01",
+      "drop_notified": true,
+      "dropped": true,
       "line": 4.5,
       "market": "REB",
       "notified": true,
@@ -24,17 +34,27 @@
     "2027-01-01|Keyonte George|AST|OVER": {
       "date": "2027-01-01",
       "drop_notified": true,
-      "dropped": false,
+      "dropped": true,
       "line": 7.5,
       "market": "AST",
       "notified": true,
       "player": "Keyonte George",
       "side": "OVER"
     },
-    "2027-01-01|Naji Marshall|REB|UNDER": {
+    "2027-01-01|Naji Marshall|PTS|UNDER": {
       "date": "2027-01-01",
       "drop_notified": false,
       "dropped": false,
+      "line": 15.5,
+      "market": "PTS",
+      "notified": true,
+      "player": "Naji Marshall",
+      "side": "UNDER"
+    },
+    "2027-01-01|Naji Marshall|REB|UNDER": {
+      "date": "2027-01-01",
+      "drop_notified": true,
+      "dropped": true,
       "line": 3.5,
       "market": "REB",
       "notified": true,
@@ -43,13 +63,23 @@
     },
     "2027-01-01|Payton Pritchard|AST|UNDER": {
       "date": "2027-01-01",
-      "drop_notified": false,
-      "dropped": false,
+      "drop_notified": true,
+      "dropped": true,
       "line": 5.5,
       "market": "AST",
       "notified": true,
       "player": "Payton Pritchard",
       "side": "UNDER"
+    },
+    "2027-01-01|Ryan Rollins|REB|OVER": {
+      "date": "2027-01-01",
+      "drop_notified": false,
+      "dropped": false,
+      "line": 3.5,
+      "market": "REB",
+      "notified": true,
+      "player": "Ryan Rollins",
+      "side": "OVER"
     }
   }
 }
