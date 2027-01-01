@@ -97,7 +97,9 @@ jobs:
           echo "Current America/New_York hour: ${hour}"
           if (( hour >= 7 )); then
             echo "Dispatching Refresh picks so the daytime keepalive chain can start."
-            gh workflow run refresh.yml --ref "${GITHUB_REF_NAME:-main}"
+            gh api --method POST \
+              "repos/${GITHUB_REPOSITORY}/actions/workflows/refresh.yml/dispatches" \
+              -f ref="${GITHUB_REF_NAME:-main}"
           else
             echo "Before 7:00 AM ET; Refresh picks will start from its own schedule or keepalive."
           fi

@@ -139,4 +139,7 @@ jobs:
           fi
 
           echo "Dispatching Refresh picks via workflow_dispatch."
-          gh workflow run refresh.yml --ref "${GITHUB_REF_NAME:-main}"
+          # This job does not check out the repo, so name the repository explicitly.
+          gh api --method POST \
+            "repos/${GITHUB_REPOSITORY}/actions/workflows/refresh.yml/dispatches" \
+            -f ref="${GITHUB_REF_NAME:-main}"
