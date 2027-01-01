@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2027-01-01T22:54:50.655357+00:00",
+ "generatedAtUtc": "2027-01-01T23:10:39.509935+00:00",
  "dates": [
   "2026-12-30",
   "2026-12-31",
@@ -971,11 +971,11 @@
      "line": 3.5,
      "open_odds": 105,
      "units": 2.0,
-     "model_prob": "55.64",
-     "edge_prob": "8.02",
+     "model_prob": "56.43",
+     "edge_prob": "6.43",
      "catalyst": "1",
      "catalyst_text": "30 vacated team min \u00b7 Out: Kyle Kuzma (Out, 30m)",
-     "min_odds": "-106",
+     "min_odds": "-110",
      "first_shown_utc": "2027-01-01T21:17:26.745942+00:00",
      "entries": 1,
      "lines_seen": [
@@ -1018,6 +1018,7 @@
      ],
      "pulled_status": "pulled/moved",
      "pulled_reasons": [
+      "bet365 line pulled from feed",
       "bet365 line pulled from feed"
      ],
      "actual": "",
@@ -1099,14 +1100,49 @@
      "close_line": "7.5",
      "close_odds": "-125",
      "clv_prob_pp": 0.0
+    },
+    {
+     "bet_id": "2027-01-01|nba|nate ament|REB|OVER",
+     "date": "2027-01-01",
+     "sport": "nba",
+     "player": "Nate Ament",
+     "norm_player": "nate ament",
+     "team": "MIL",
+     "opp": "PHI",
+     "matchup": "PHI @ MIL",
+     "start_utc": "2027-01-02T01:00:00.000Z",
+     "market": "REB",
+     "side": "OVER",
+     "book": "bet365",
+     "line": 3.5,
+     "open_odds": -105,
+     "units": 1.5,
+     "model_prob": "55.46",
+     "edge_prob": "4.24",
+     "catalyst": "1",
+     "catalyst_text": "Starter promotion \u00b7 30 vacated team min \u00b7 Out: Kyle Kuzma (Out, 30m)",
+     "min_odds": "-106",
+     "first_shown_utc": "2027-01-01T23:10:37.685434+00:00",
+     "entries": 1,
+     "lines_seen": [
+      "3.5"
+     ],
+     "pulled_status": "",
+     "pulled_reasons": [],
+     "actual": "",
+     "result": "",
+     "net_units": "",
+     "close_line": "",
+     "close_odds": "",
+     "clv_prob_pp": null
     }
    ],
    "summary": {
-    "picks": 10,
+    "picks": 11,
     "w": 0,
     "l": 0,
     "p": 0,
-    "pending": 10,
+    "pending": 11,
     "net_units": 0,
     "risked_units": 0,
     "roi": null
