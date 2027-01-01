@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2027-01-01T15:37:37.632650+00:00",
+ "generatedAtUtc": "2027-01-01T15:56:17.247814+00:00",
  "dates": [
   "2026-12-30",
   "2026-12-31",
@@ -895,11 +895,11 @@
      "line": 7.5,
      "open_odds": 102,
      "units": 2.0,
-     "model_prob": "56.45",
-     "edge_prob": "6.94",
+     "model_prob": "55.65",
+     "edge_prob": "6.15",
      "catalyst": "1",
      "catalyst_text": "75 vacated team min \u00b7 Out: Ace Bailey (Out, 32m), Jaxson Hayes (Out, 22m)",
-     "min_odds": "-101",
+     "min_odds": "102",
      "first_shown_utc": "2027-01-01T15:37:36.413235+00:00",
      "entries": 1,
      "lines_seen": [
