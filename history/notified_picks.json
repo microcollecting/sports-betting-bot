@@ -5,7 +5,7 @@
       "date": "2027-01-01",
       "drop_notified": true,
       "dropped": false,
-      "line": 10.5,
+      "line": 9.5,
       "market": "PTS",
       "notified": true,
       "player": "Brook Lopez",
@@ -30,6 +30,16 @@
       "notified": true,
       "player": "Derrick White",
       "side": "UNDER"
+    },
+    "2027-01-01|Jamal Shead|AST|OVER": {
+      "date": "2027-01-01",
+      "drop_notified": false,
+      "dropped": false,
+      "line": 5.5,
+      "market": "AST",
+      "notified": true,
+      "player": "Jamal Shead",
+      "side": "OVER"
     },
     "2027-01-01|Keyonte George|AST|OVER": {
       "date": "2027-01-01",
@@ -79,6 +89,16 @@
       "market": "REB",
       "notified": true,
       "player": "Nate Ament",
+      "side": "OVER"
+    },
+    "2027-01-01|Ousmane Dieng|REB|OVER": {
+      "date": "2027-01-01",
+      "drop_notified": false,
+      "dropped": false,
+      "line": 3.5,
+      "market": "REB",
+      "notified": true,
+      "player": "Ousmane Dieng",
       "side": "OVER"
     },
     "2027-01-01|Payton Pritchard|AST|UNDER": {

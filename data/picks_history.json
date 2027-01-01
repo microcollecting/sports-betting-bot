@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2027-01-01T23:26:21.555699+00:00",
+ "generatedAtUtc": "2027-01-01T23:42:13.168513+00:00",
  "dates": [
   "2026-12-30",
   "2026-12-31",
@@ -981,8 +981,10 @@
      "lines_seen": [
       "3.5"
      ],
-     "pulled_status": "",
-     "pulled_reasons": [],
+     "pulled_status": "pulled/moved",
+     "pulled_reasons": [
+      "bet365 line pulled from feed"
+     ],
      "actual": "",
      "result": "",
      "net_units": "",
@@ -1012,14 +1014,16 @@
      "catalyst_text": "74 vacated team min \u00b7 Out: Baba Miller (Out, 22m), Darius Garland (Out, 27m)",
      "min_odds": "-111",
      "first_shown_utc": "2027-01-01T21:17:26.745942+00:00",
-     "entries": 3,
+     "entries": 4,
      "lines_seen": [
+      "9.5",
       "10.5"
      ],
      "pulled_status": "pulled/moved",
      "pulled_reasons": [
       "bet365 line pulled from feed",
-      "bet365 line pulled from feed"
+      "bet365 line pulled from feed",
+      "bet365 line moved from 10.5 to 9.5 (-112)"
      ],
      "actual": "",
      "result": "",
@@ -1137,14 +1141,84 @@
      "close_line": "",
      "close_odds": "",
      "clv_prob_pp": null
+    },
+    {
+     "bet_id": "2027-01-01|nba|jamal shead|AST|OVER",
+     "date": "2027-01-01",
+     "sport": "nba",
+     "player": "Jamal Shead",
+     "norm_player": "jamal shead",
+     "team": "TOR",
+     "opp": "LAC",
+     "matchup": "LAC @ TOR",
+     "start_utc": "2027-01-02T00:30:00.000Z",
+     "market": "AST",
+     "side": "OVER",
+     "book": "bet365",
+     "line": 5.5,
+     "open_odds": -115,
+     "units": 2.0,
+     "model_prob": "59.65",
+     "edge_prob": "6.16",
+     "catalyst": "1",
+     "catalyst_text": "Starter promotion \u00b7 60 vacated team min \u00b7 Out: Jakob Poeltl (Out, 27m), Scottie Barnes (Out, 33m)",
+     "min_odds": "-115",
+     "first_shown_utc": "2027-01-01T23:42:12.175127+00:00",
+     "entries": 1,
+     "lines_seen": [
+      "5.5"
+     ],
+     "pulled_status": "",
+     "pulled_reasons": [],
+     "actual": "",
+     "result": "",
+     "net_units": "",
+     "close_line": "",
+     "close_odds": "",
+     "clv_prob_pp": null
+    },
+    {
+     "bet_id": "2027-01-01|nba|ousmane dieng|REB|OVER",
+     "date": "2027-01-01",
+     "sport": "nba",
+     "player": "Ousmane Dieng",
+     "norm_player": "ousmane dieng",
+     "team": "MIL",
+     "opp": "PHI",
+     "matchup": "PHI @ MIL",
+     "start_utc": "2027-01-02T01:00:00.000Z",
+     "market": "REB",
+     "side": "OVER",
+     "book": "bet365",
+     "line": 3.5,
+     "open_odds": -110,
+     "units": 1.5,
+     "model_prob": "56.84",
+     "edge_prob": "4.46",
+     "catalyst": "1",
+     "catalyst_text": "Starter promotion \u00b7 61 vacated team min \u00b7 Out: Kyle Kuzma (Out, 30m), Ryan Rollins (Out, 30m)",
+     "min_odds": "-112",
+     "first_shown_utc": "2027-01-01T23:42:12.175127+00:00",
+     "entries": 1,
+     "lines_seen": [
+      "3.5"
+     ],
+     "pulled_status": "",
+     "pulled_reasons": [],
+     "actual": "",
+     "result": "",
+     "net_units": "",
+     "close_line": "",
+     "close_odds": "",
+     "clv_prob_pp": null
     }
    ],
    "summary": {
-    "picks": 11,
+    "picks": 13,
     "w": 0,
     "l": 0,
     "p": 0,
-    "pending": 11,
+    "pending": 13,
     "net_units": 0,
     "risked_units": 0,
     "roi": null
