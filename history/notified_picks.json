@@ -4,7 +4,7 @@
     "2027-01-01|Brook Lopez|PTS|OVER": {
       "date": "2027-01-01",
       "drop_notified": true,
-      "dropped": true,
+      "dropped": false,
       "line": 10.5,
       "market": "PTS",
       "notified": true,
@@ -73,8 +73,8 @@
     },
     "2027-01-01|Nate Ament|REB|OVER": {
       "date": "2027-01-01",
-      "drop_notified": false,
-      "dropped": false,
+      "drop_notified": true,
+      "dropped": true,
       "line": 3.5,
       "market": "REB",
       "notified": true,
@@ -93,8 +93,8 @@
     },
     "2027-01-01|Ryan Rollins|REB|OVER": {
       "date": "2027-01-01",
-      "drop_notified": false,
-      "dropped": false,
+      "drop_notified": true,
+      "dropped": true,
       "line": 3.5,
       "market": "REB",
       "notified": true,

@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2027-01-01T23:10:39.509935+00:00",
+ "generatedAtUtc": "2027-01-01T23:26:21.555699+00:00",
  "dates": [
   "2026-12-30",
   "2026-12-31",
@@ -1012,7 +1012,7 @@
      "catalyst_text": "74 vacated team min \u00b7 Out: Baba Miller (Out, 22m), Darius Garland (Out, 27m)",
      "min_odds": "-111",
      "first_shown_utc": "2027-01-01T21:17:26.745942+00:00",
-     "entries": 2,
+     "entries": 3,
      "lines_seen": [
       "10.5"
      ],
@@ -1127,8 +1127,10 @@
      "lines_seen": [
       "3.5"
      ],
-     "pulled_status": "",
-     "pulled_reasons": [],
+     "pulled_status": "pulled/moved",
+     "pulled_reasons": [
+      "bet365 line pulled from feed"
+     ],
      "actual": "",
      "result": "",
      "net_units": "",
