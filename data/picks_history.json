@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2027-01-01T21:33:11.146013+00:00",
+ "generatedAtUtc": "2027-01-01T21:48:59.827488+00:00",
  "dates": [
   "2026-12-30",
   "2026-12-31",
@@ -835,8 +835,10 @@
      "lines_seen": [
       "17.5"
      ],
-     "pulled_status": "",
-     "pulled_reasons": [],
+     "pulled_status": "pulled/moved",
+     "pulled_reasons": [
+      "bet365 line pulled from feed"
+     ],
      "actual": "",
      "result": "",
      "net_units": "",
@@ -1057,14 +1059,49 @@
      "close_line": "",
      "close_odds": "",
      "clv_prob_pp": null
+    },
+    {
+     "bet_id": "2027-01-01|nba|trae young|AST|OVER",
+     "date": "2027-01-01",
+     "sport": "nba",
+     "player": "Trae Young",
+     "norm_player": "trae young",
+     "team": "WAS",
+     "opp": "SAS",
+     "matchup": "SAS @ WAS",
+     "start_utc": "2027-01-01T22:00:00.000Z",
+     "market": "AST",
+     "side": "OVER",
+     "book": "bet365",
+     "line": 7.5,
+     "open_odds": -125,
+     "units": 2.0,
+     "model_prob": "65.12",
+     "edge_prob": "9.57",
+     "catalyst": "1",
+     "catalyst_text": "60 vacated team min \u00b7 Out: Kyshawn George (Out, 33m), Will Riley (Out, 26m)",
+     "min_odds": "-125",
+     "first_shown_utc": "2027-01-01T21:48:57.887729+00:00",
+     "entries": 1,
+     "lines_seen": [
+      "7.5"
+     ],
+     "pulled_status": "",
+     "pulled_reasons": [],
+     "actual": "",
+     "result": "",
+     "net_units": "",
+     "close_line": "7.5",
+     "close_odds": "-125",
+     "clv_prob_pp": 0.0
     }
    ],
    "summary": {
-    "picks": 9,
+    "picks": 10,
     "w": 0,
     "l": 0,
     "p": 0,
-    "pending": 9,
+    "pending": 10,
     "net_units": 0,
     "risked_units": 0,
     "roi": null

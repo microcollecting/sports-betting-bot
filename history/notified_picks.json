@@ -43,8 +43,8 @@
     },
     "2027-01-01|Naji Marshall|AST|UNDER": {
       "date": "2027-01-01",
-      "drop_notified": false,
-      "dropped": false,
+      "drop_notified": true,
+      "dropped": true,
       "line": 4.5,
       "market": "AST",
       "notified": true,
@@ -54,7 +54,7 @@
     "2027-01-01|Naji Marshall|PTS|UNDER": {
       "date": "2027-01-01",
       "drop_notified": true,
-      "dropped": true,
+      "dropped": false,
       "line": 15.5,
       "market": "PTS",
       "notified": true,
@@ -89,6 +89,16 @@
       "market": "REB",
       "notified": true,
       "player": "Ryan Rollins",
+      "side": "OVER"
+    },
+    "2027-01-01|Trae Young|AST|OVER": {
+      "date": "2027-01-01",
+      "drop_notified": false,
+      "dropped": false,
+      "line": 7.5,
+      "market": "AST",
+      "notified": true,
+      "player": "Trae Young",
       "side": "OVER"
     }
   }
