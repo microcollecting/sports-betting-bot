@@ -14,7 +14,7 @@
     "2027-01-01|Derrick White|PTS|UNDER": {
       "date": "2027-01-01",
       "drop_notified": true,
-      "dropped": true,
+      "dropped": false,
       "line": 17.5,
       "market": "PTS",
       "notified": true,
@@ -23,8 +23,8 @@
     },
     "2027-01-01|Keyonte George|AST|OVER": {
       "date": "2027-01-01",
-      "drop_notified": false,
-      "dropped": false,
+      "drop_notified": true,
+      "dropped": true,
       "line": 7.5,
       "market": "AST",
       "notified": true,
