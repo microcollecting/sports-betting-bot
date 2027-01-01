@@ -128,8 +128,9 @@ jobs:
           fi
 
           parent_created=$(gh api "repos/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}" --jq .created_at)
+          # gh api --jq does not accept jq --arg flags; pipe the JSON to jq instead.
           newer_count=$(gh api "repos/${GITHUB_REPOSITORY}/actions/workflows/refresh.yml/runs?per_page=20" \
-            --jq --arg created "$parent_created" --arg id "$GITHUB_RUN_ID" \
+            | jq --arg created "$parent_created" --arg id "$GITHUB_RUN_ID" \
             '[.workflow_runs[] | select((.id|tostring) != $id) | select(.created_at > $created)] | length')
 
           if (( newer_count > 0 )); then
