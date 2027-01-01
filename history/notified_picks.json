@@ -33,8 +33,8 @@
     },
     "2027-01-01|Jamal Shead|AST|OVER": {
       "date": "2027-01-01",
-      "drop_notified": false,
-      "dropped": false,
+      "drop_notified": true,
+      "dropped": true,
       "line": 5.5,
       "market": "AST",
       "notified": true,
@@ -93,8 +93,8 @@
     },
     "2027-01-01|Ousmane Dieng|REB|OVER": {
       "date": "2027-01-01",
-      "drop_notified": false,
-      "dropped": false,
+      "drop_notified": true,
+      "dropped": true,
       "line": 3.5,
       "market": "REB",
       "notified": true,

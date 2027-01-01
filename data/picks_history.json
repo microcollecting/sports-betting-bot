@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2027-01-01T23:42:13.168513+00:00",
+ "generatedAtUtc": "2027-01-01T23:58:20.580923+00:00",
  "dates": [
   "2026-12-30",
   "2026-12-31",
@@ -1028,9 +1028,9 @@
      "actual": "",
      "result": "",
      "net_units": "",
-     "close_line": "",
-     "close_odds": "",
-     "clv_prob_pp": null
+     "close_line": "9.5",
+     "close_odds": "-112",
+     "clv_prob_pp": -3.55
     },
     {
      "bet_id": "2027-01-01|nba|naji marshall|AST|UNDER",
@@ -1168,14 +1168,16 @@
      "lines_seen": [
       "5.5"
      ],
-     "pulled_status": "",
-     "pulled_reasons": [],
+     "pulled_status": "pulled/moved",
+     "pulled_reasons": [
+      "bet365 moved to -125, worse than minimum -115"
+     ],
      "actual": "",
      "result": "",
      "net_units": "",
-     "close_line": "",
-     "close_odds": "",
-     "clv_prob_pp": null
+     "close_line": "5.5",
+     "close_odds": "-125",
+     "clv_prob_pp": 2.07
     },
     {
      "bet_id": "2027-01-01|nba|ousmane dieng|REB|OVER",
