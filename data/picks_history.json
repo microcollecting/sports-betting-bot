@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2027-01-01T22:23:36.378926+00:00",
+ "generatedAtUtc": "2027-01-01T22:39:12.782979+00:00",
  "dates": [
   "2026-12-30",
   "2026-12-31",
@@ -971,11 +971,11 @@
      "line": 3.5,
      "open_odds": 105,
      "units": 2.0,
-     "model_prob": "56.03",
-     "edge_prob": "7.25",
+     "model_prob": "56.27",
+     "edge_prob": "6.76",
      "catalyst": "1",
      "catalyst_text": "30 vacated team min \u00b7 Out: Kyle Kuzma (Out, 30m)",
-     "min_odds": "-108",
+     "min_odds": "-109",
      "first_shown_utc": "2027-01-01T21:17:26.745942+00:00",
      "entries": 1,
      "lines_seen": [
