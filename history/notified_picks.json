@@ -54,7 +54,7 @@
     "2027-01-01|Naji Marshall|AST|UNDER": {
       "date": "2027-01-01",
       "drop_notified": true,
-      "dropped": false,
+      "dropped": true,
       "line": 3.5,
       "market": "AST",
       "notified": true,
@@ -109,6 +109,16 @@
       "market": "AST",
       "notified": true,
       "player": "Payton Pritchard",
+      "side": "UNDER"
+    },
+    "2027-01-01|Reed Sheppard|REB|UNDER": {
+      "date": "2027-01-01",
+      "drop_notified": false,
+      "dropped": false,
+      "line": 2.5,
+      "market": "REB",
+      "notified": true,
+      "player": "Reed Sheppard",
       "side": "UNDER"
     },
     "2027-01-01|Ryan Rollins|REB|OVER": {

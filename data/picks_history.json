@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2027-01-01T23:58:20.580923+00:00",
+ "generatedAtUtc": "2027-01-02T00:14:02.338874+00:00",
  "dates": [
   "2026-12-30",
   "2026-12-31",
@@ -1029,8 +1029,8 @@
      "result": "",
      "net_units": "",
      "close_line": "9.5",
-     "close_odds": "-112",
-     "clv_prob_pp": -3.55
+     "close_odds": "-110",
+     "clv_prob_pp": -4.0
     },
     {
      "bet_id": "2027-01-01|nba|naji marshall|AST|UNDER",
@@ -1176,8 +1176,8 @@
      "result": "",
      "net_units": "",
      "close_line": "5.5",
-     "close_odds": "-125",
-     "clv_prob_pp": 2.07
+     "close_odds": "-120",
+     "clv_prob_pp": 1.06
     },
     {
      "bet_id": "2027-01-01|nba|ousmane dieng|REB|OVER",
@@ -1213,14 +1213,49 @@
      "close_line": "",
      "close_odds": "",
      "clv_prob_pp": null
+    },
+    {
+     "bet_id": "2027-01-01|nba|reed sheppard|REB|UNDER",
+     "date": "2027-01-01",
+     "sport": "nba",
+     "player": "Reed Sheppard",
+     "norm_player": "reed sheppard",
+     "team": "HOU",
+     "opp": "DAL",
+     "matchup": "DAL @ HOU",
+     "start_utc": "2027-01-02T01:30:00.000Z",
+     "market": "REB",
+     "side": "UNDER",
+     "book": "bet365",
+     "line": 2.5,
+     "open_odds": 150,
+     "units": 2.0,
+     "model_prob": "56.82",
+     "edge_prob": "16.82",
+     "catalyst": "0",
+     "catalyst_text": "",
+     "min_odds": "-107",
+     "first_shown_utc": "2027-01-02T00:14:00.547728+00:00",
+     "entries": 1,
+     "lines_seen": [
+      "2.5"
+     ],
+     "pulled_status": "",
+     "pulled_reasons": [],
+     "actual": "",
+     "result": "",
+     "net_units": "",
+     "close_line": "",
+     "close_odds": "",
+     "clv_prob_pp": null
     }
    ],
    "summary": {
-    "picks": 13,
+    "picks": 14,
     "w": 0,
     "l": 0,
     "p": 0,
-    "pending": 13,
+    "pending": 14,
     "net_units": 0,
     "risked_units": 0,
     "roi": null
