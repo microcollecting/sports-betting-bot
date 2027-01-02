@@ -94,7 +94,7 @@
     "2027-01-01|Ousmane Dieng|REB|OVER": {
       "date": "2027-01-01",
       "drop_notified": true,
-      "dropped": true,
+      "dropped": false,
       "line": 3.5,
       "market": "REB",
       "notified": true,
