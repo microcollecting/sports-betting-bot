@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2027-01-02T01:17:15.957532+00:00",
-  "lastRefreshEt": "8:17 PM ET",
+  "generatedAtUtc": "2027-01-02T01:33:06.444520+00:00",
+  "lastRefreshEt": "8:33 PM ET",
   "dateEt": "2027-01-01",
   "primaryBook": "bet365",
   "unitPctBankroll": 1.0,
@@ -41,7 +41,7 @@
     "nhlBooks": [],
     "nhlBet365Posted": false,
     "nbaInjuries": 129,
-    "nhlInjuries": 98,
+    "nhlInjuries": 110,
     "moneyPuckSkaters": 835
   },
   "picks": [],
@@ -80,142 +80,50 @@
           "line": 7.5,
           "odds": 102,
           "breakeven": 49.5,
-          "model_prob": 55.72,
+          "model_prob": 55.59,
           "raw_model_prob": 73.14,
           "calibrated_model_prob": 69.56,
-          "market_novig_prob": 48.27,
+          "market_novig_prob": 48.07,
           "market_novig_source": "cross-book pair",
-          "edge_prob": 6.22,
-          "ev_pct": 12.56,
-          "rank_score": 15.697,
+          "edge_prob": 6.08,
+          "ev_pct": 12.29,
+          "rank_score": 15.361,
           "passes_juice": true,
           "qualifies": true,
           "has_catalyst": true,
           "req_edge_pct": 6.0,
           "stake_pct": 2.0,
           "min_odds": 102,
-          "price_as_of_utc": "2027-01-02T01:16:15+00:00",
+          "price_as_of_utc": "2027-01-02T01:30:21+00:00",
           "price_time_source": "feed",
-          "price_as_of_et": "8:16 PM ET",
+          "price_as_of_et": "8:30 PM ET",
           "verify": false,
           "review_note": "",
           "excluded": false
         },
-        "FanDuel": {
-          "book": "FanDuel",
+        "DraftKings": {
+          "book": "DraftKings",
           "side": "UNDER",
           "line": 7.5,
-          "odds": -113,
-          "breakeven": 53.05,
-          "model_prob": 44.28,
+          "odds": -115,
+          "breakeven": 53.49,
+          "model_prob": 44.41,
           "raw_model_prob": 26.86,
           "calibrated_model_prob": 30.44,
-          "market_novig_prob": 51.73,
+          "market_novig_prob": 51.93,
           "market_novig_source": "cross-book pair",
-          "edge_prob": -8.77,
-          "ev_pct": -16.54,
-          "rank_score": -16.537,
+          "edge_prob": -9.08,
+          "ev_pct": -16.97,
+          "rank_score": -16.97,
           "passes_juice": true,
           "qualifies": false,
           "has_catalyst": false,
           "req_edge_pct": 6.0,
           "stake_pct": 1.0,
-          "min_odds": 162,
-          "price_as_of_utc": "2027-01-02T01:16:15+00:00",
+          "min_odds": 161,
+          "price_as_of_utc": "2027-01-02T01:30:21+00:00",
           "price_time_source": "feed",
-          "price_as_of_et": "8:16 PM ET",
-          "verify": false,
-          "review_note": "",
-          "excluded": false
-        }
-      },
-      "review_notes": [],
-      "excluded_notes": []
-    },
-    {
-      "sport": "nba",
-      "player": "Alperen Sengun",
-      "norm_player": "alperen sengun",
-      "pos": "C",
-      "team": "HOU",
-      "opp": "DAL",
-      "matchup": "DAL @ HOU",
-      "event_id": 295691,
-      "start_utc": "2027-01-02T01:30:00.000Z",
-      "start_et": "8:30 PM ET",
-      "game_date_et": "2027-01-01",
-      "market": "AST",
-      "model_proj": 7.92,
-      "resid_sd": 1.88,
-      "is_poisson": false,
-      "has_catalyst": false,
-      "catalyst_text": "",
-      "catalyst_side": "OVER",
-      "req_edge_pct": 6.0,
-      "best_side": "OVER",
-      "extra": {
-        "pred_min": 33.7,
-        "s_min": 33.6,
-        "vac_min": 23.7,
-        "starter_promo": 0
-      },
-      "books": {
-        "bet365": {
-          "book": "bet365",
-          "side": "UNDER",
-          "line": 6.5,
-          "odds": 100,
-          "breakeven": 50.0,
-          "model_prob": 39.62,
-          "raw_model_prob": 22.53,
-          "calibrated_model_prob": 24.03,
-          "market_novig_prob": 48.02,
-          "market_novig_source": "cross-book pair",
-          "edge_prob": -10.38,
-          "ev_pct": -20.76,
-          "rank_score": -20.759,
-          "passes_juice": true,
-          "qualifies": false,
-          "has_catalyst": false,
-          "req_edge_pct": 6.0,
-          "stake_pct": 1.0,
-          "min_odds": 198,
-          "price_as_of_utc": "2027-01-02T01:16:15+00:00",
-          "price_time_source": "feed",
-          "price_as_of_et": "8:16 PM ET",
-          "soft_line": false,
-          "soft_line_gap_pct": 0.63,
-          "consensus_novig_prob": 48.25,
-          "consensus_books": [
-            "FanDuel"
-          ],
-          "verify": false,
-          "review_note": "",
-          "excluded": false
-        },
-        "FanDuel": {
-          "book": "FanDuel",
-          "side": "OVER",
-          "line": 6.5,
-          "odds": -118,
-          "breakeven": 54.13,
-          "model_prob": 60.38,
-          "raw_model_prob": 77.47,
-          "calibrated_model_prob": 75.97,
-          "market_novig_prob": 51.98,
-          "market_novig_source": "cross-book pair",
-          "edge_prob": 6.25,
-          "ev_pct": 11.55,
-          "rank_score": 11.548,
-          "passes_juice": true,
-          "qualifies": true,
-          "has_catalyst": false,
-          "req_edge_pct": 6.0,
-          "stake_pct": 1.5,
-          "min_odds": -119,
-          "price_as_of_utc": "2027-01-02T01:16:15+00:00",
-          "price_time_source": "feed",
-          "price_as_of_et": "8:16 PM ET",
+          "price_as_of_et": "8:30 PM ET",
           "verify": false,
           "review_note": "",
           "excluded": false
@@ -249,7 +157,7 @@
       "snapshot_current": {
         "line": 5.5,
         "odds": -110,
-        "edge_prob": 8.13,
+        "edge_prob": 8.05,
         "qualifies": false,
         "excluded": true,
         "req_edge_pct": 6.0
@@ -283,7 +191,7 @@
         "excluded": false,
         "req_edge_pct": 5.0
       },
-      "snapshot_started": false
+      "snapshot_started": true
     },
     {
       "bet_id": "2027-01-01|nba|derrick white|PTS|UNDER",
@@ -304,7 +212,14 @@
       "result": "pulled/moved",
       "pulled_reason": "bet365 line pulled from feed",
       "pulled_at_utc": "2027-01-01T21:48:57.886558+00:00",
-      "snapshot_current": null,
+      "snapshot_current": {
+        "line": 16.5,
+        "odds": 100,
+        "edge_prob": 1.15,
+        "qualifies": false,
+        "excluded": false,
+        "req_edge_pct": 5.0
+      },
       "snapshot_started": false
     },
     {
@@ -371,7 +286,7 @@
       "pulled_reason": "bet365 line pulled from feed",
       "pulled_at_utc": "2027-01-02T01:17:15.955472+00:00",
       "snapshot_current": null,
-      "snapshot_started": false
+      "snapshot_started": true
     },
     {
       "bet_id": "2027-01-01|nba|ryan rollins|REB|OVER",
@@ -436,15 +351,8 @@
       "result": "pulled/moved",
       "pulled_reason": "bet365 line pulled from feed",
       "pulled_at_utc": "2027-01-01T22:07:49.022965+00:00",
-      "snapshot_current": {
-        "line": 3.5,
-        "odds": 115,
-        "edge_prob": 4.95,
-        "qualifies": false,
-        "excluded": false,
-        "req_edge_pct": 6.0
-      },
-      "snapshot_started": false
+      "snapshot_current": null,
+      "snapshot_started": true
     },
     {
       "bet_id": "2027-01-01|nba|trae young|AST|OVER",
@@ -487,15 +395,8 @@
       "result": "",
       "pulled_reason": "",
       "pulled_at_utc": "",
-      "snapshot_current": {
-        "line": 3.5,
-        "odds": 115,
-        "edge_prob": 4.95,
-        "qualifies": false,
-        "excluded": false,
-        "req_edge_pct": 6.0
-      },
-      "snapshot_started": false
+      "snapshot_current": null,
+      "snapshot_started": true
     },
     {
       "bet_id": "2027-01-01|nba|brook lopez|PTS|OVER",
@@ -649,7 +550,7 @@
       "pulled_reason": "bet365 line pulled from feed",
       "pulled_at_utc": "2027-01-02T00:29:47.235322+00:00",
       "snapshot_current": null,
-      "snapshot_started": false
+      "snapshot_started": true
     }
   ]
 }

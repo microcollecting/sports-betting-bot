@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2027-01-02T01:17:17.936766+00:00",
+ "generatedAtUtc": "2027-01-02T01:33:08.678504+00:00",
  "dates": [
   "2026-12-30",
   "2026-12-31",
@@ -954,8 +954,8 @@
      "result": "",
      "net_units": "",
      "close_line": "15.5",
-     "close_odds": "-113",
-     "clv_prob_pp": 0.67
+     "close_odds": "-105",
+     "clv_prob_pp": -1.16
     },
     {
      "bet_id": "2027-01-01|nba|ryan rollins|REB|OVER",
