@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2027-01-02T02:34:57.937249+00:00",
-  "lastRefreshEt": "9:34 PM ET",
+  "generatedAtUtc": "2027-01-02T02:52:48.171038+00:00",
+  "lastRefreshEt": "9:52 PM ET",
   "dateEt": "2027-01-01",
   "primaryBook": "bet365",
   "unitPctBankroll": 1.0,
@@ -22,26 +22,16 @@
     "ohioNcaabNote": "NCAAB player props are excluded (banned in Ohio since March 2024; not offered on bet365 Ohio)."
   },
   "booksAvailable": [
-    "BetMGM",
-    "Caesars",
-    "DraftKings",
-    "FanDuel",
     "bet365"
   ],
   "feedStatus": {
-    "nbaProps": 48,
-    "nbaBooks": [
-      "BetMGM",
-      "Caesars",
-      "DraftKings",
-      "FanDuel",
-      "bet365"
-    ],
+    "nbaProps": 0,
+    "nbaBooks": [],
     "nhlProps": 0,
     "nhlBooks": [],
     "nhlBet365Posted": false,
     "nbaInjuries": 132,
-    "nhlInjuries": 110,
+    "nhlInjuries": 98,
     "moneyPuckSkaters": 835
   },
   "picks": [],
@@ -67,14 +57,7 @@
       "result": "",
       "pulled_reason": "",
       "pulled_at_utc": "",
-      "snapshot_current": {
-        "line": 5.5,
-        "odds": -110,
-        "edge_prob": 7.58,
-        "qualifies": false,
-        "excluded": true,
-        "req_edge_pct": 6.0
-      },
+      "snapshot_current": null,
       "snapshot_started": true
     },
     {
@@ -118,14 +101,7 @@
       "result": "pulled/moved",
       "pulled_reason": "bet365 line pulled from feed",
       "pulled_at_utc": "2027-01-01T21:48:57.886558+00:00",
-      "snapshot_current": {
-        "line": 16.5,
-        "odds": 100,
-        "edge_prob": 1.47,
-        "qualifies": false,
-        "excluded": false,
-        "req_edge_pct": 5.0
-      },
+      "snapshot_current": null,
       "snapshot_started": true
     },
     {
