@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2027-01-02T03:40:26.668663+00:00",
+ "generatedAtUtc": "2027-01-02T03:56:15.259735+00:00",
  "results": {
   "2026-12-30|nba|tyrese maxey|PTS": {
    "date": "2026-12-30",
@@ -172,6 +172,15 @@
    "actual": 2.0,
    "dnp": false
   },
+  "2027-01-01|nba|naji marshall|REB": {
+   "date": "2027-01-01",
+   "sport": "nba",
+   "player": "Naji Marshall",
+   "norm_player": "naji marshall",
+   "market": "REB",
+   "actual": 3.0,
+   "dnp": false
+  },
   "2027-01-01|nba|carter bryant|REB": {
    "date": "2027-01-01",
    "sport": "nba",
@@ -181,6 +190,15 @@
    "actual": 5.0,
    "dnp": false
   },
+  "2027-01-01|nba|naji marshall|PTS": {
+   "date": "2027-01-01",
+   "sport": "nba",
+   "player": "Naji Marshall",
+   "norm_player": "naji marshall",
+   "market": "PTS",
+   "actual": 14.0,
+   "dnp": false
+  },
   "2027-01-01|nba|brook lopez|PTS": {
    "date": "2027-01-01",
    "sport": "nba",
@@ -188,6 +206,15 @@
    "norm_player": "brook lopez",
    "market": "PTS",
    "actual": 0.0,
+   "dnp": false
+  },
+  "2027-01-01|nba|naji marshall|AST": {
+   "date": "2027-01-01",
+   "sport": "nba",
+   "player": "Naji Marshall",
+   "norm_player": "naji marshall",
+   "market": "AST",
+   "actual": 2.0,
    "dnp": false
   },
   "2027-01-01|nba|trae young|AST": {
@@ -224,6 +251,15 @@
    "norm_player": "ousmane dieng",
    "market": "REB",
    "actual": 4.0,
+   "dnp": false
+  },
+  "2027-01-01|nba|reed sheppard|REB": {
+   "date": "2027-01-01",
+   "sport": "nba",
+   "player": "Reed Sheppard",
+   "norm_player": "reed sheppard",
+   "market": "REB",
+   "actual": 0.0,
    "dnp": false
   }
  }
