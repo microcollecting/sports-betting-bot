@@ -1,145 +1,45 @@
 {
-  "date": "2027-01-01",
+  "date": "2027-01-02",
   "notified": {
-    "2027-01-01|Brook Lopez|PTS|OVER": {
-      "date": "2027-01-01",
-      "drop_notified": true,
-      "dropped": true,
-      "line": 9.5,
+    "2027-01-02|Giannis Antetokounmpo|PTS|UNDER": {
+      "date": "2027-01-02",
+      "drop_notified": false,
+      "dropped": false,
+      "line": 28.5,
       "market": "PTS",
       "notified": true,
-      "player": "Brook Lopez",
+      "player": "Giannis Antetokounmpo",
+      "side": "UNDER"
+    },
+    "2027-01-02|Ja Morant|PTS|OVER": {
+      "date": "2027-01-02",
+      "drop_notified": false,
+      "dropped": false,
+      "line": 14.5,
+      "market": "PTS",
+      "notified": true,
+      "player": "Ja Morant",
       "side": "OVER"
     },
-    "2027-01-01|Carter Bryant|REB|UNDER": {
-      "date": "2027-01-01",
-      "drop_notified": true,
-      "dropped": true,
-      "line": 4.5,
-      "market": "REB",
-      "notified": true,
-      "player": "Carter Bryant",
-      "side": "UNDER"
-    },
-    "2027-01-01|Derrick White|PTS|UNDER": {
-      "date": "2027-01-01",
-      "drop_notified": true,
-      "dropped": true,
-      "line": 17.5,
-      "market": "PTS",
-      "notified": true,
-      "player": "Derrick White",
-      "side": "UNDER"
-    },
-    "2027-01-01|Jamal Shead|AST|OVER": {
-      "date": "2027-01-01",
-      "drop_notified": true,
-      "dropped": true,
+    "2027-01-02|Josh Hart|AST|UNDER": {
+      "date": "2027-01-02",
+      "drop_notified": false,
+      "dropped": false,
       "line": 5.5,
       "market": "AST",
       "notified": true,
-      "player": "Jamal Shead",
-      "side": "OVER"
+      "player": "Josh Hart",
+      "side": "UNDER"
     },
-    "2027-01-01|Keyonte George|AST|OVER": {
-      "date": "2027-01-01",
-      "drop_notified": true,
-      "dropped": true,
-      "line": 7.5,
+    "2027-01-02|Tre Jones|AST|UNDER": {
+      "date": "2027-01-02",
+      "drop_notified": false,
+      "dropped": false,
+      "line": 6.5,
       "market": "AST",
       "notified": true,
-      "player": "Keyonte George",
-      "side": "OVER"
-    },
-    "2027-01-01|Naji Marshall|AST|UNDER": {
-      "date": "2027-01-01",
-      "drop_notified": true,
-      "dropped": true,
-      "line": 3.5,
-      "market": "AST",
-      "notified": true,
-      "player": "Naji Marshall",
+      "player": "Tre Jones",
       "side": "UNDER"
-    },
-    "2027-01-01|Naji Marshall|PTS|UNDER": {
-      "date": "2027-01-01",
-      "drop_notified": true,
-      "dropped": true,
-      "line": 15.5,
-      "market": "PTS",
-      "notified": true,
-      "player": "Naji Marshall",
-      "side": "UNDER"
-    },
-    "2027-01-01|Naji Marshall|REB|UNDER": {
-      "date": "2027-01-01",
-      "drop_notified": true,
-      "dropped": true,
-      "line": 3.5,
-      "market": "REB",
-      "notified": true,
-      "player": "Naji Marshall",
-      "side": "UNDER"
-    },
-    "2027-01-01|Nate Ament|REB|OVER": {
-      "date": "2027-01-01",
-      "drop_notified": true,
-      "dropped": true,
-      "line": 3.5,
-      "market": "REB",
-      "notified": true,
-      "player": "Nate Ament",
-      "side": "OVER"
-    },
-    "2027-01-01|Ousmane Dieng|REB|OVER": {
-      "date": "2027-01-01",
-      "drop_notified": true,
-      "dropped": true,
-      "line": 3.5,
-      "market": "REB",
-      "notified": true,
-      "player": "Ousmane Dieng",
-      "side": "OVER"
-    },
-    "2027-01-01|Payton Pritchard|AST|UNDER": {
-      "date": "2027-01-01",
-      "drop_notified": true,
-      "dropped": true,
-      "line": 5.5,
-      "market": "AST",
-      "notified": true,
-      "player": "Payton Pritchard",
-      "side": "UNDER"
-    },
-    "2027-01-01|Reed Sheppard|REB|UNDER": {
-      "date": "2027-01-01",
-      "drop_notified": true,
-      "dropped": true,
-      "line": 2.5,
-      "market": "REB",
-      "notified": true,
-      "player": "Reed Sheppard",
-      "side": "UNDER"
-    },
-    "2027-01-01|Ryan Rollins|REB|OVER": {
-      "date": "2027-01-01",
-      "drop_notified": true,
-      "dropped": true,
-      "line": 3.5,
-      "market": "REB",
-      "notified": true,
-      "player": "Ryan Rollins",
-      "side": "OVER"
-    },
-    "2027-01-01|Trae Young|AST|OVER": {
-      "date": "2027-01-01",
-      "drop_notified": true,
-      "dropped": true,
-      "line": 7.5,
-      "market": "AST",
-      "notified": true,
-      "player": "Trae Young",
-      "side": "OVER"
     }
   }
 }
