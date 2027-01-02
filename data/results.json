@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2027-01-02T03:24:44.296228+00:00",
+ "generatedAtUtc": "2027-01-02T03:40:26.668663+00:00",
  "results": {
   "2026-12-30|nba|tyrese maxey|PTS": {
    "date": "2026-12-30",
@@ -199,6 +199,15 @@
    "actual": 7.0,
    "dnp": false
   },
+  "2027-01-01|nba|nate ament|REB": {
+   "date": "2027-01-01",
+   "sport": "nba",
+   "player": "Nate Ament",
+   "norm_player": "nate ament",
+   "market": "REB",
+   "actual": 3.0,
+   "dnp": false
+  },
   "2027-01-01|nba|jamal shead|AST": {
    "date": "2027-01-01",
    "sport": "nba",
@@ -206,6 +215,15 @@
    "norm_player": "jamal shead",
    "market": "AST",
    "actual": 7.0,
+   "dnp": false
+  },
+  "2027-01-01|nba|ousmane dieng|REB": {
+   "date": "2027-01-01",
+   "sport": "nba",
+   "player": "Ousmane Dieng",
+   "norm_player": "ousmane dieng",
+   "market": "REB",
+   "actual": 4.0,
    "dnp": false
   }
  }

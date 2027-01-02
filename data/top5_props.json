@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2027-01-02T03:24:42.028102+00:00",
-  "lastRefreshEt": "10:24 PM ET",
+  "generatedAtUtc": "2027-01-02T03:40:25.399906+00:00",
+  "lastRefreshEt": "10:40 PM ET",
   "dateEt": "2027-01-01",
   "primaryBook": "bet365",
   "unitPctBankroll": 1.0,
@@ -406,7 +406,7 @@
       "latest_line": 3.5,
       "first_shown_utc": "2027-01-01T23:42:12.175127+00:00",
       "min_odds": -111,
-      "result": "",
+      "result": "W",
       "pulled_reason": "",
       "pulled_at_utc": "",
       "snapshot_current": null,

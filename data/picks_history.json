@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2027-01-02T03:24:44.296228+00:00",
+ "generatedAtUtc": "2027-01-02T03:40:26.668663+00:00",
  "dates": [
   "2026-12-30",
   "2026-12-31",
@@ -1137,9 +1137,9 @@
      "pulled_reasons": [
       "bet365 line pulled from feed"
      ],
-     "actual": "",
-     "result": "",
-     "net_units": "",
+     "actual": "3",
+     "result": "L",
+     "net_units": "-1.500",
      "close_line": "3.5",
      "close_odds": "-140",
      "clv_prob_pp": 7.11
@@ -1209,9 +1209,9 @@
      ],
      "pulled_status": "",
      "pulled_reasons": [],
-     "actual": "",
-     "result": "",
-     "net_units": "",
+     "actual": "4",
+     "result": "W",
+     "net_units": "1.364",
      "close_line": "3.5",
      "close_odds": "-110",
      "clv_prob_pp": 0.0
@@ -1256,13 +1256,13 @@
    ],
    "summary": {
     "picks": 14,
-    "w": 1,
-    "l": 3,
+    "w": 2,
+    "l": 4,
     "p": 0,
-    "pending": 10,
-    "net_units": -2.761,
-    "risked_units": 6.5,
-    "roi": -42.48
+    "pending": 8,
+    "net_units": -2.897,
+    "risked_units": 9.5,
+    "roi": -30.49
    }
   }
  }
