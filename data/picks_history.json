@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2027-01-02T00:45:28.454543+00:00",
+ "generatedAtUtc": "2027-01-02T01:01:32.463618+00:00",
  "dates": [
   "2026-12-30",
   "2026-12-31",
@@ -805,9 +805,9 @@
      "actual": "",
      "result": "",
      "net_units": "",
-     "close_line": "",
-     "close_odds": "",
-     "clv_prob_pp": null
+     "close_line": "3.5",
+     "close_odds": "100",
+     "clv_prob_pp": 0.0
     },
     {
      "bet_id": "2027-01-01|nba|derrick white|PTS|UNDER",
@@ -951,9 +951,9 @@
      "actual": "",
      "result": "",
      "net_units": "",
-     "close_line": "",
-     "close_odds": "",
-     "clv_prob_pp": null
+     "close_line": "15.5",
+     "close_odds": "-112",
+     "clv_prob_pp": 0.45
     },
     {
      "bet_id": "2027-01-01|nba|ryan rollins|REB|OVER",
@@ -988,9 +988,9 @@
      "actual": "",
      "result": "",
      "net_units": "",
-     "close_line": "",
-     "close_odds": "",
-     "clv_prob_pp": null
+     "close_line": "3.5",
+     "close_odds": "100",
+     "clv_prob_pp": 1.22
     },
     {
      "bet_id": "2027-01-01|nba|brook lopez|PTS|OVER",
@@ -1066,9 +1066,9 @@
      "actual": "",
      "result": "",
      "net_units": "",
-     "close_line": "",
-     "close_odds": "",
-     "clv_prob_pp": null
+     "close_line": "3.5",
+     "close_odds": "122",
+     "clv_prob_pp": -6.51
     },
     {
      "bet_id": "2027-01-01|nba|trae young|AST|OVER",
@@ -1247,9 +1247,9 @@
      "actual": "",
      "result": "",
      "net_units": "",
-     "close_line": "",
-     "close_odds": "",
-     "clv_prob_pp": null
+     "close_line": "2.5",
+     "close_odds": "-187",
+     "clv_prob_pp": 25.16
     }
    ],
    "summary": {
