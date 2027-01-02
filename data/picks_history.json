@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2027-01-02T01:01:32.463618+00:00",
+ "generatedAtUtc": "2027-01-02T01:17:17.936766+00:00",
  "dates": [
   "2026-12-30",
   "2026-12-31",
@@ -946,14 +946,16 @@
      "lines_seen": [
       "15.5"
      ],
-     "pulled_status": "",
-     "pulled_reasons": [],
+     "pulled_status": "pulled/moved",
+     "pulled_reasons": [
+      "bet365 line pulled from feed"
+     ],
      "actual": "",
      "result": "",
      "net_units": "",
      "close_line": "15.5",
-     "close_odds": "-112",
-     "clv_prob_pp": 0.45
+     "close_odds": "-113",
+     "clv_prob_pp": 0.67
     },
     {
      "bet_id": "2027-01-01|nba|ryan rollins|REB|OVER",
@@ -1067,8 +1069,8 @@
      "result": "",
      "net_units": "",
      "close_line": "3.5",
-     "close_odds": "122",
-     "clv_prob_pp": -6.51
+     "close_odds": "115",
+     "clv_prob_pp": -5.04
     },
     {
      "bet_id": "2027-01-01|nba|trae young|AST|OVER",
@@ -1248,8 +1250,8 @@
      "result": "",
      "net_units": "",
      "close_line": "2.5",
-     "close_odds": "-187",
-     "clv_prob_pp": 25.16
+     "close_odds": "-160",
+     "clv_prob_pp": 21.54
     }
    ],
    "summary": {
