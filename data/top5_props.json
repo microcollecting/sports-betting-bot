@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2027-01-02T02:52:48.171038+00:00",
-  "lastRefreshEt": "9:52 PM ET",
+  "generatedAtUtc": "2027-01-02T03:08:52.605529+00:00",
+  "lastRefreshEt": "10:08 PM ET",
   "dateEt": "2027-01-01",
   "primaryBook": "bet365",
   "unitPctBankroll": 1.0,
@@ -31,7 +31,7 @@
     "nhlBooks": [],
     "nhlBet365Posted": false,
     "nbaInjuries": 132,
-    "nhlInjuries": 98,
+    "nhlInjuries": 110,
     "moneyPuckSkaters": 835
   },
   "picks": [],
@@ -362,7 +362,7 @@
       "latest_line": 9.5,
       "first_shown_utc": "2027-01-01T23:42:12.175127+00:00",
       "min_odds": -124,
-      "result": "",
+      "result": "L",
       "pulled_reason": "",
       "pulled_at_utc": "",
       "snapshot_current": null,

@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2027-01-02T02:52:49.917223+00:00",
+ "generatedAtUtc": "2027-01-02T03:08:55.926533+00:00",
  "results": {
   "2026-12-30|nba|tyrese maxey|PTS": {
    "date": "2026-12-30",
@@ -181,11 +181,29 @@
    "actual": 5.0,
    "dnp": false
   },
+  "2027-01-01|nba|brook lopez|PTS": {
+   "date": "2027-01-01",
+   "sport": "nba",
+   "player": "Brook Lopez",
+   "norm_player": "brook lopez",
+   "market": "PTS",
+   "actual": 0.0,
+   "dnp": false
+  },
   "2027-01-01|nba|trae young|AST": {
    "date": "2027-01-01",
    "sport": "nba",
    "player": "Trae Young",
    "norm_player": "trae young",
+   "market": "AST",
+   "actual": 7.0,
+   "dnp": false
+  },
+  "2027-01-01|nba|jamal shead|AST": {
+   "date": "2027-01-01",
+   "sport": "nba",
+   "player": "Jamal Shead",
+   "norm_player": "jamal shead",
    "market": "AST",
    "actual": 7.0,
    "dnp": false

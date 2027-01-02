@@ -1,9 +1,9 @@
 {
-  "generatedAtUtc": "2027-01-02T02:52:49.920625+00:00",
+  "generatedAtUtc": "2027-01-02T03:08:55.929795+00:00",
   "unitPctBankroll": 1.0,
   "totalLogged": 33,
   "loggedEntries": 44,
-  "pending": 12,
+  "pending": 10,
   "pulled": 23,
   "clv": {
     "captured": 33,
@@ -12,35 +12,35 @@
     "beatClosePct": 36.4
   },
   "overall": {
-    "bets": 21,
-    "w": 6,
-    "l": 15,
+    "bets": 23,
+    "w": 7,
+    "l": 16,
     "p": 0,
-    "risked": 30.0,
-    "net": -13.848,
-    "roi": -46.16,
+    "risked": 33.5,
+    "net": -13.609,
+    "roi": -40.62,
     "avg_clv": 0.58
   },
   "by_sport": {
     "NBA": {
-      "bets": 21,
-      "w": 6,
-      "l": 15,
+      "bets": 23,
+      "w": 7,
+      "l": 16,
       "p": 0,
-      "risked": 30.0,
-      "net": -13.848,
-      "roi": -46.16
+      "risked": 33.5,
+      "net": -13.609,
+      "roi": -40.62
     }
   },
   "by_market": {
     "NBA PTS": {
-      "bets": 5,
+      "bets": 6,
       "w": 2,
-      "l": 3,
+      "l": 4,
       "p": 0,
-      "risked": 6.5,
-      "net": -0.8,
-      "roi": -12.31
+      "risked": 8.0,
+      "net": -2.3,
+      "roi": -28.75
     },
     "NBA REB": {
       "bets": 12,
@@ -52,24 +52,24 @@
       "roi": -55.22
     },
     "NBA AST": {
+      "bets": 5,
+      "w": 2,
+      "l": 3,
+      "p": 0,
+      "risked": 8.5,
+      "net": -1.922,
+      "roi": -22.61
+    }
+  },
+  "by_date": {
+    "2027-01-01": {
       "bets": 4,
       "w": 1,
       "l": 3,
       "p": 0,
       "risked": 6.5,
-      "net": -3.661,
-      "roi": -56.32
-    }
-  },
-  "by_date": {
-    "2027-01-01": {
-      "bets": 2,
-      "w": 0,
-      "l": 2,
-      "p": 0,
-      "risked": 3.0,
-      "net": -3.0,
-      "roi": -100.0
+      "net": -2.761,
+      "roi": -42.48
     },
     "2026-12-31": {
       "bets": 11,
@@ -92,13 +92,13 @@
   },
   "by_catalyst": {
     "Catalyst": {
-      "bets": 9,
-      "w": 2,
-      "l": 7,
+      "bets": 11,
+      "w": 3,
+      "l": 8,
       "p": 0,
-      "risked": 14.5,
-      "net": -8.8,
-      "roi": -60.69
+      "risked": 18.0,
+      "net": -8.561,
+      "roi": -47.56
     },
     "Standard": {
       "bets": 12,
@@ -239,9 +239,9 @@
       "clv_prob_pp": "1.06",
       "clv_cents": "-5",
       "close_captured_at_utc": "2027-01-02T00:29:48.717380+00:00",
-      "actual": "",
-      "result": "",
-      "net_units": "",
+      "actual": "7",
+      "result": "W",
+      "net_units": "1.739",
       "graded_at_utc": "",
       "logged_at_utc": "2027-01-01T23:42:12.175127+00:00",
       "min_odds": "-115",
@@ -442,9 +442,9 @@
       "clv_prob_pp": "-4.00",
       "clv_cents": "210",
       "close_captured_at_utc": "2027-01-02T00:14:01.596233+00:00",
-      "actual": "",
-      "result": "",
-      "net_units": "",
+      "actual": "0",
+      "result": "L",
+      "net_units": "-1.500",
       "graded_at_utc": "",
       "logged_at_utc": "2027-01-01T21:17:26.745942+00:00",
       "min_odds": "-111",
@@ -1858,7 +1858,7 @@
       "clv_prob_pp": "1.06",
       "clv_cents": "-5",
       "close_captured_at_utc": "2027-01-02T00:29:48.717380+00:00",
-      "actual": "",
+      "actual": "7",
       "result": "pulled/moved",
       "net_units": "",
       "graded_at_utc": "",
@@ -1899,7 +1899,7 @@
       "clv_prob_pp": "-1.22",
       "clv_cents": "205",
       "close_captured_at_utc": "2027-01-02T00:29:48.717380+00:00",
-      "actual": "",
+      "actual": "0",
       "result": "pulled/moved",
       "net_units": "",
       "graded_at_utc": "",
@@ -1981,7 +1981,7 @@
       "clv_prob_pp": "-1.22",
       "clv_cents": "205",
       "close_captured_at_utc": "2027-01-02T00:29:48.717380+00:00",
-      "actual": "",
+      "actual": "0",
       "result": "pulled/moved",
       "net_units": "",
       "graded_at_utc": "",
@@ -2063,7 +2063,7 @@
       "clv_prob_pp": "-2.38",
       "clv_cents": "210",
       "close_captured_at_utc": "2027-01-02T00:29:48.717380+00:00",
-      "actual": "",
+      "actual": "0",
       "result": "pulled/moved",
       "net_units": "",
       "graded_at_utc": "",

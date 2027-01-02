@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2027-01-02T02:52:49.917223+00:00",
+ "generatedAtUtc": "2027-01-02T03:08:55.926533+00:00",
  "dates": [
   "2026-12-30",
   "2026-12-31",
@@ -1027,9 +1027,9 @@
       "bet365 line pulled from feed",
       "bet365 line moved from 10.5 to 9.5 (-112)"
      ],
-     "actual": "",
-     "result": "",
-     "net_units": "",
+     "actual": "0",
+     "result": "L",
+     "net_units": "-1.500",
      "close_line": "9.5",
      "close_odds": "-110",
      "clv_prob_pp": -4.0
@@ -1174,9 +1174,9 @@
      "pulled_reasons": [
       "bet365 moved to -125, worse than minimum -115"
      ],
-     "actual": "",
-     "result": "",
-     "net_units": "",
+     "actual": "7",
+     "result": "W",
+     "net_units": "1.739",
      "close_line": "5.5",
      "close_odds": "-120",
      "clv_prob_pp": 1.06
@@ -1256,13 +1256,13 @@
    ],
    "summary": {
     "picks": 14,
-    "w": 0,
-    "l": 2,
+    "w": 1,
+    "l": 3,
     "p": 0,
-    "pending": 12,
-    "net_units": -3.0,
-    "risked_units": 3.0,
-    "roi": -100.0
+    "pending": 10,
+    "net_units": -2.761,
+    "risked_units": 6.5,
+    "roi": -42.48
    }
   }
  }
