@@ -1,6 +1,6 @@
 {
-  "generatedAtUtc": "2027-01-02T02:19:17.786044+00:00",
-  "lastRefreshEt": "9:19 PM ET",
+  "generatedAtUtc": "2027-01-02T02:34:57.937249+00:00",
+  "lastRefreshEt": "9:34 PM ET",
   "dateEt": "2027-01-01",
   "primaryBook": "bet365",
   "unitPctBankroll": 1.0,
@@ -40,99 +40,12 @@
     "nhlProps": 0,
     "nhlBooks": [],
     "nhlBet365Posted": false,
-    "nbaInjuries": 131,
+    "nbaInjuries": 132,
     "nhlInjuries": 110,
     "moneyPuckSkaters": 835
   },
   "picks": [],
-  "candidates": [
-    {
-      "sport": "nba",
-      "player": "Keyonte George",
-      "norm_player": "keyonte george",
-      "pos": "PG",
-      "team": "UTA",
-      "opp": "BOS",
-      "matchup": "BOS @ UTA",
-      "event_id": 295692,
-      "start_utc": "2027-01-02T02:30:00.000Z",
-      "start_et": "9:30 PM ET",
-      "game_date_et": "2027-01-01",
-      "market": "AST",
-      "model_proj": 8.66,
-      "resid_sd": 1.88,
-      "is_poisson": false,
-      "has_catalyst": true,
-      "catalyst_text": "75 vacated team min \u00b7 Out: Ace Bailey (Out, 32m), Jaxson Hayes (Out, 22m)",
-      "catalyst_side": "OVER",
-      "req_edge_pct": 6.0,
-      "best_side": "OVER",
-      "extra": {
-        "pred_min": 35.7,
-        "s_min": 34.3,
-        "vac_min": 75.4,
-        "starter_promo": 0
-      },
-      "books": {
-        "BetMGM": {
-          "book": "BetMGM",
-          "side": "OVER",
-          "line": 7.5,
-          "odds": 100,
-          "breakeven": 50.0,
-          "model_prob": 57.56,
-          "raw_model_prob": 73.14,
-          "calibrated_model_prob": 69.56,
-          "market_novig_prob": 51.1,
-          "market_novig_source": "cross-book pair",
-          "edge_prob": 7.56,
-          "ev_pct": 15.12,
-          "rank_score": 18.902,
-          "passes_juice": true,
-          "qualifies": true,
-          "has_catalyst": true,
-          "req_edge_pct": 6.0,
-          "stake_pct": 2.0,
-          "min_odds": -106,
-          "price_as_of_utc": "2027-01-02T02:17:00+00:00",
-          "price_time_source": "feed",
-          "price_as_of_et": "9:17 PM ET",
-          "verify": false,
-          "review_note": "",
-          "excluded": false
-        },
-        "DraftKings": {
-          "book": "DraftKings",
-          "side": "UNDER",
-          "line": 7.5,
-          "odds": 109,
-          "breakeven": 47.85,
-          "model_prob": 42.44,
-          "raw_model_prob": 26.86,
-          "calibrated_model_prob": 30.44,
-          "market_novig_prob": 48.9,
-          "market_novig_source": "cross-book pair",
-          "edge_prob": -5.41,
-          "ev_pct": -11.3,
-          "rank_score": -11.302,
-          "passes_juice": true,
-          "qualifies": false,
-          "has_catalyst": false,
-          "req_edge_pct": 6.0,
-          "stake_pct": 1.0,
-          "min_odds": 175,
-          "price_as_of_utc": "2027-01-02T02:17:00+00:00",
-          "price_time_source": "feed",
-          "price_as_of_et": "9:17 PM ET",
-          "verify": false,
-          "review_note": "",
-          "excluded": false
-        }
-      },
-      "review_notes": [],
-      "excluded_notes": []
-    }
-  ],
+  "candidates": [],
   "liveModelFile": "data/live_model.json",
   "todayHistory": [
     {
@@ -157,12 +70,12 @@
       "snapshot_current": {
         "line": 5.5,
         "odds": -110,
-        "edge_prob": 8.05,
+        "edge_prob": 7.58,
         "qualifies": false,
         "excluded": true,
         "req_edge_pct": 6.0
       },
-      "snapshot_started": false
+      "snapshot_started": true
     },
     {
       "bet_id": "2027-01-01|nba|naji marshall|REB|UNDER",
@@ -208,12 +121,12 @@
       "snapshot_current": {
         "line": 16.5,
         "odds": 100,
-        "edge_prob": 1.81,
+        "edge_prob": 1.47,
         "qualifies": false,
         "excluded": false,
         "req_edge_pct": 5.0
       },
-      "snapshot_started": false
+      "snapshot_started": true
     },
     {
       "bet_id": "2027-01-01|nba|carter bryant|REB|UNDER",
@@ -257,7 +170,7 @@
       "pulled_reason": "bet365 line pulled from feed",
       "pulled_at_utc": "2027-01-01T21:17:26.744736+00:00",
       "snapshot_current": null,
-      "snapshot_started": false
+      "snapshot_started": true
     },
     {
       "bet_id": "2027-01-01|nba|naji marshall|PTS|UNDER",
