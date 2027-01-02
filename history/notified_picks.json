@@ -4,7 +4,7 @@
     "2027-01-01|Brook Lopez|PTS|OVER": {
       "date": "2027-01-01",
       "drop_notified": true,
-      "dropped": false,
+      "dropped": true,
       "line": 9.5,
       "market": "PTS",
       "notified": true,
@@ -113,8 +113,8 @@
     },
     "2027-01-01|Reed Sheppard|REB|UNDER": {
       "date": "2027-01-01",
-      "drop_notified": false,
-      "dropped": false,
+      "drop_notified": true,
+      "dropped": true,
       "line": 2.5,
       "market": "REB",
       "notified": true,

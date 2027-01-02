@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2027-01-02T00:14:02.338874+00:00",
+ "generatedAtUtc": "2027-01-02T00:29:49.204745+00:00",
  "results": {
   "2026-12-30|nba|tyrese maxey|PTS": {
    "date": "2026-12-30",
@@ -170,6 +170,24 @@
    "norm_player": "sandro mamukelashvili",
    "market": "REB",
    "actual": 2.0,
+   "dnp": false
+  },
+  "2027-01-01|nba|carter bryant|REB": {
+   "date": "2027-01-01",
+   "sport": "nba",
+   "player": "Carter Bryant",
+   "norm_player": "carter bryant",
+   "market": "REB",
+   "actual": 5.0,
+   "dnp": false
+  },
+  "2027-01-01|nba|trae young|AST": {
+   "date": "2027-01-01",
+   "sport": "nba",
+   "player": "Trae Young",
+   "norm_player": "trae young",
+   "market": "AST",
+   "actual": 7.0,
    "dnp": false
   }
  }

@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2027-01-02T00:14:02.338874+00:00",
+ "generatedAtUtc": "2027-01-02T00:29:49.204745+00:00",
  "dates": [
   "2026-12-30",
   "2026-12-31",
@@ -876,9 +876,9 @@
      "pulled_reasons": [
       "bet365 line pulled from feed"
      ],
-     "actual": "",
-     "result": "",
-     "net_units": "",
+     "actual": "5",
+     "result": "L",
+     "net_units": "-1.000",
      "close_line": "4.5",
      "close_odds": "150",
      "clv_prob_pp": -15.56
@@ -1098,9 +1098,9 @@
      ],
      "pulled_status": "",
      "pulled_reasons": [],
-     "actual": "",
-     "result": "",
-     "net_units": "",
+     "actual": "7",
+     "result": "L",
+     "net_units": "-2.000",
      "close_line": "7.5",
      "close_odds": "-125",
      "clv_prob_pp": 0.0
@@ -1138,9 +1138,9 @@
      "actual": "",
      "result": "",
      "net_units": "",
-     "close_line": "",
-     "close_odds": "",
-     "clv_prob_pp": null
+     "close_line": "3.5",
+     "close_odds": "-140",
+     "clv_prob_pp": 7.11
     },
     {
      "bet_id": "2027-01-01|nba|jamal shead|AST|OVER",
@@ -1210,9 +1210,9 @@
      "actual": "",
      "result": "",
      "net_units": "",
-     "close_line": "",
-     "close_odds": "",
-     "clv_prob_pp": null
+     "close_line": "3.5",
+     "close_odds": "-110",
+     "clv_prob_pp": 0.0
     },
     {
      "bet_id": "2027-01-01|nba|reed sheppard|REB|UNDER",
@@ -1240,8 +1240,10 @@
      "lines_seen": [
       "2.5"
      ],
-     "pulled_status": "",
-     "pulled_reasons": [],
+     "pulled_status": "pulled/moved",
+     "pulled_reasons": [
+      "bet365 line pulled from feed"
+     ],
      "actual": "",
      "result": "",
      "net_units": "",
@@ -1253,12 +1255,12 @@
    "summary": {
     "picks": 14,
     "w": 0,
-    "l": 0,
+    "l": 2,
     "p": 0,
-    "pending": 14,
-    "net_units": 0,
-    "risked_units": 0,
-    "roi": null
+    "pending": 12,
+    "net_units": -3.0,
+    "risked_units": 3.0,
+    "roi": -100.0
    }
   }
  }
