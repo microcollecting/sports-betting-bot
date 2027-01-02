@@ -1,15 +1,15 @@
 {
-  "generatedAtUtc": "2027-01-02T01:49:14.168981+00:00",
+  "generatedAtUtc": "2027-01-02T02:03:23.678237+00:00",
   "unitPctBankroll": 1.0,
   "totalLogged": 33,
   "loggedEntries": 44,
   "pending": 12,
   "pulled": 23,
   "clv": {
-    "captured": 30,
-    "avgClvProbPp": 0.53,
-    "beatCloseCount": 10,
-    "beatClosePct": 33.3
+    "captured": 32,
+    "avgClvProbPp": 0.51,
+    "beatCloseCount": 11,
+    "beatClosePct": 34.4
   },
   "overall": {
     "bets": 21,
@@ -19,7 +19,7 @@
     "risked": 30.0,
     "net": -13.848,
     "roi": -46.16,
-    "avg_clv": 0.53
+    "avg_clv": 0.51
   },
   "by_sport": {
     "NBA": {
@@ -592,12 +592,12 @@
       "catalyst": "1",
       "catalyst_text": "75 vacated team min \u00b7 Out: Ace Bailey (Out, 32m), Jaxson Hayes (Out, 22m)",
       "units": "2.0",
-      "close_line": "",
-      "close_odds": "",
-      "close_prob": "",
-      "clv_prob_pp": "",
-      "clv_cents": "",
-      "close_captured_at_utc": "",
+      "close_line": "7.5",
+      "close_odds": "100",
+      "close_prob": "50.00",
+      "clv_prob_pp": "0.50",
+      "clv_cents": "-5",
+      "close_captured_at_utc": "2027-01-02T02:03:23.411255+00:00",
       "actual": "",
       "result": "",
       "net_units": "",
@@ -609,7 +609,7 @@
       "pulled_reason": "bet365 line pulled from feed",
       "first_line": "7.5",
       "first_odds": "102",
-      "close_source": "",
+      "close_source": "consensus",
       "entries": 1,
       "lines_seen": [
         "7.5"
@@ -794,12 +794,12 @@
       "catalyst": "0",
       "catalyst_text": "",
       "units": "2.0",
-      "close_line": "",
-      "close_odds": "",
-      "close_prob": "",
-      "clv_prob_pp": "",
-      "clv_cents": "",
-      "close_captured_at_utc": "",
+      "close_line": "5.5",
+      "close_odds": "-110",
+      "close_prob": "52.38",
+      "clv_prob_pp": "0.00",
+      "clv_cents": "0",
+      "close_captured_at_utc": "2027-01-02T02:03:23.411255+00:00",
       "actual": "",
       "result": "",
       "net_units": "",
@@ -811,7 +811,7 @@
       "pulled_reason": "",
       "first_line": "5.5",
       "first_odds": "-110",
-      "close_source": "",
+      "close_source": "bet365",
       "entries": 1,
       "lines_seen": [
         "5.5"
@@ -2180,12 +2180,12 @@
       "catalyst": "1",
       "catalyst_text": "75 vacated team min \u00b7 Out: Ace Bailey (Out, 32m), Jaxson Hayes (Out, 22m)",
       "units": "2.0",
-      "close_line": "",
-      "close_odds": "",
-      "close_prob": "",
-      "clv_prob_pp": "",
-      "clv_cents": "",
-      "close_captured_at_utc": "",
+      "close_line": "7.5",
+      "close_odds": "100",
+      "close_prob": "50.00",
+      "clv_prob_pp": "1.22",
+      "clv_cents": "-5",
+      "close_captured_at_utc": "2027-01-02T02:03:23.411255+00:00",
       "actual": "",
       "result": "pulled/moved",
       "net_units": "",
@@ -2197,7 +2197,7 @@
       "pulled_reason": "bet365 line pulled from feed",
       "first_line": "7.5",
       "first_odds": "102",
-      "close_source": ""
+      "close_source": "consensus"
     },
     {
       "bet_id": "2027-01-01|nba|carter bryant|REB|UNDER",
