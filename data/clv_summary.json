@@ -1,9 +1,9 @@
 {
-  "generatedAtUtc": "2027-01-02T04:43:36.089601+00:00",
+  "generatedAtUtc": "2027-01-02T04:59:26.015673+00:00",
   "unitPctBankroll": 1.0,
   "totalLogged": 33,
   "loggedEntries": 44,
-  "pending": 4,
+  "pending": 1,
   "pulled": 23,
   "clv": {
     "captured": 33,
@@ -12,35 +12,35 @@
     "beatClosePct": 36.4
   },
   "overall": {
-    "bets": 29,
+    "bets": 32,
     "w": 12,
-    "l": 17,
+    "l": 20,
     "p": 0,
-    "risked": 44.5,
-    "net": -5.327,
-    "roi": -11.97,
+    "risked": 49.5,
+    "net": -10.327,
+    "roi": -20.86,
     "avg_clv": 0.58
   },
   "by_sport": {
     "NBA": {
-      "bets": 29,
+      "bets": 32,
       "w": 12,
-      "l": 17,
+      "l": 20,
       "p": 0,
-      "risked": 44.5,
-      "net": -5.327,
-      "roi": -11.97
+      "risked": 49.5,
+      "net": -10.327,
+      "roi": -20.86
     }
   },
   "by_market": {
     "NBA PTS": {
-      "bets": 7,
+      "bets": 8,
       "w": 3,
-      "l": 4,
+      "l": 5,
       "p": 0,
-      "risked": 10.0,
-      "net": -0.482,
-      "roi": -4.82
+      "risked": 11.0,
+      "net": -1.482,
+      "roi": -13.47
     },
     "NBA REB": {
       "bets": 16,
@@ -52,24 +52,24 @@
       "roi": -18.85
     },
     "NBA AST": {
-      "bets": 6,
+      "bets": 8,
       "w": 3,
-      "l": 3,
+      "l": 5,
       "p": 0,
-      "risked": 10.5,
-      "net": -0.322,
-      "roi": -3.07
+      "risked": 14.5,
+      "net": -4.322,
+      "roi": -29.81
     }
   },
   "by_date": {
     "2027-01-01": {
-      "bets": 10,
+      "bets": 13,
       "w": 6,
-      "l": 4,
+      "l": 7,
       "p": 0,
-      "risked": 17.5,
-      "net": 5.521,
-      "roi": 31.55
+      "risked": 22.5,
+      "net": 0.521,
+      "roi": 2.32
     },
     "2026-12-31": {
       "bets": 11,
@@ -92,22 +92,22 @@
   },
   "by_catalyst": {
     "Catalyst": {
-      "bets": 13,
+      "bets": 14,
       "w": 4,
-      "l": 9,
+      "l": 10,
       "p": 0,
-      "risked": 21.0,
-      "net": -8.697,
-      "roi": -41.41
+      "risked": 23.0,
+      "net": -10.697,
+      "roi": -46.51
     },
     "Standard": {
-      "bets": 16,
+      "bets": 18,
       "w": 8,
-      "l": 8,
+      "l": 10,
       "p": 0,
-      "risked": 23.5,
-      "net": 3.37,
-      "roi": 14.34
+      "risked": 26.5,
+      "net": 0.37,
+      "roi": 1.4
     }
   },
   "bets": [
@@ -598,9 +598,9 @@
       "clv_prob_pp": "0.50",
       "clv_cents": "-5",
       "close_captured_at_utc": "2027-01-02T02:36:51.916491+00:00",
-      "actual": "",
-      "result": "",
-      "net_units": "",
+      "actual": "5",
+      "result": "L",
+      "net_units": "-2.000",
       "graded_at_utc": "",
       "logged_at_utc": "2027-01-01T15:37:36.413235+00:00",
       "min_odds": "104",
@@ -700,9 +700,9 @@
       "clv_prob_pp": "2.78",
       "clv_cents": "11",
       "close_captured_at_utc": "2027-01-02T02:36:51.916491+00:00",
-      "actual": "",
-      "result": "",
-      "net_units": "",
+      "actual": "28",
+      "result": "L",
+      "net_units": "-1.000",
       "graded_at_utc": "",
       "logged_at_utc": "2027-01-01T14:01:54.284248+00:00",
       "min_odds": "-108",
@@ -800,10 +800,10 @@
       "clv_prob_pp": "0.00",
       "clv_cents": "0",
       "close_captured_at_utc": "2027-01-02T02:36:51.916491+00:00",
-      "actual": "",
-      "result": "",
-      "net_units": "",
-      "graded_at_utc": "",
+      "actual": "6",
+      "result": "L",
+      "net_units": "-2.000",
+      "graded_at_utc": "2027-01-02T04:59:05.415367+00:00",
       "logged_at_utc": "2027-01-01T14:01:54.284248+00:00",
       "min_odds": "-125",
       "price_as_of_utc": "2027-01-01T17:15:26+00:00",
@@ -2186,7 +2186,7 @@
       "clv_prob_pp": "1.22",
       "clv_cents": "-5",
       "close_captured_at_utc": "2027-01-02T02:36:51.916491+00:00",
-      "actual": "",
+      "actual": "5",
       "result": "pulled/moved",
       "net_units": "",
       "graded_at_utc": "",
@@ -2268,7 +2268,7 @@
       "clv_prob_pp": "2.78",
       "clv_cents": "11",
       "close_captured_at_utc": "2027-01-02T02:36:51.916491+00:00",
-      "actual": "",
+      "actual": "28",
       "result": "pulled/moved",
       "net_units": "",
       "graded_at_utc": "",

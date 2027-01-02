@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2027-01-02T04:43:36.086589+00:00",
+ "generatedAtUtc": "2027-01-02T04:59:26.012087+00:00",
  "dates": [
   "2026-12-30",
   "2026-12-31",
@@ -767,9 +767,9 @@
      ],
      "pulled_status": "",
      "pulled_reasons": [],
-     "actual": "",
-     "result": "",
-     "net_units": "",
+     "actual": "6",
+     "result": "L",
+     "net_units": "-2.000",
      "close_line": "5.5",
      "close_odds": "-110",
      "clv_prob_pp": 0.0
@@ -839,9 +839,9 @@
      "pulled_reasons": [
       "bet365 line pulled from feed"
      ],
-     "actual": "",
-     "result": "",
-     "net_units": "",
+     "actual": "28",
+     "result": "L",
+     "net_units": "-1.000",
      "close_line": "16.5",
      "close_odds": "100",
      "clv_prob_pp": 2.78
@@ -913,9 +913,9 @@
      "pulled_reasons": [
       "bet365 line pulled from feed"
      ],
-     "actual": "",
-     "result": "",
-     "net_units": "",
+     "actual": "5",
+     "result": "L",
+     "net_units": "-2.000",
      "close_line": "7.5",
      "close_odds": "100",
      "clv_prob_pp": 0.5
@@ -1257,12 +1257,12 @@
    "summary": {
     "picks": 14,
     "w": 6,
-    "l": 4,
+    "l": 7,
     "p": 0,
-    "pending": 4,
-    "net_units": 5.521,
-    "risked_units": 17.5,
-    "roi": 31.55
+    "pending": 1,
+    "net_units": 0.521,
+    "risked_units": 22.5,
+    "roi": 2.32
    }
   }
  }

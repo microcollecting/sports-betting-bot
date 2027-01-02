@@ -1,5 +1,5 @@
 {
- "generatedAtUtc": "2027-01-02T04:43:36.086589+00:00",
+ "generatedAtUtc": "2027-01-02T04:59:26.012087+00:00",
  "results": {
   "2026-12-30|nba|tyrese maxey|PTS": {
    "date": "2026-12-30",
@@ -172,6 +172,15 @@
    "actual": 2.0,
    "dnp": false
   },
+  "2027-01-01|nba|payton pritchard|AST": {
+   "date": "2027-01-01",
+   "sport": "nba",
+   "player": "Payton Pritchard",
+   "norm_player": "payton pritchard",
+   "market": "AST",
+   "actual": 6.0,
+   "dnp": false
+  },
   "2027-01-01|nba|naji marshall|REB": {
    "date": "2027-01-01",
    "sport": "nba",
@@ -181,12 +190,30 @@
    "actual": 3.0,
    "dnp": false
   },
+  "2027-01-01|nba|derrick white|PTS": {
+   "date": "2027-01-01",
+   "sport": "nba",
+   "player": "Derrick White",
+   "norm_player": "derrick white",
+   "market": "PTS",
+   "actual": 28.0,
+   "dnp": false
+  },
   "2027-01-01|nba|carter bryant|REB": {
    "date": "2027-01-01",
    "sport": "nba",
    "player": "Carter Bryant",
    "norm_player": "carter bryant",
    "market": "REB",
+   "actual": 5.0,
+   "dnp": false
+  },
+  "2027-01-01|nba|keyonte george|AST": {
+   "date": "2027-01-01",
+   "sport": "nba",
+   "player": "Keyonte George",
+   "norm_player": "keyonte george",
+   "market": "AST",
    "actual": 5.0,
    "dnp": false
   },
